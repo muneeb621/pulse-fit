@@ -2,8 +2,8 @@
   "name": "pulsefit",
   "version": "1.0.0",
   "private": true,
-  "description": "PulseFit — modern full-stack fitness tracker (React + Express MVC + MongoDB). A product by Rylen, built by Team Rylen.",
-  "author": "Rylen · Team Rylen",
+  "description": "PulseFit — modern full-stack fitness platform with an AI Coach (React + Express MVC + MongoDB). A product by Team Rylen.",
+  "author": "Team Rylen",
   "workspaces": [
     "client",
     "server"

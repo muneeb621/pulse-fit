@@ -15,24 +15,42 @@ function uniqueUsername(prefix = 'tester') {
   return `${prefix}_${stamp}${random}`.slice(0, 24);
 }
 
+/**
+ * Register a member and complete the email-OTP step so tests get a usable
+ * session. `registerUser` returns the verified session in `response` (with
+ * token/user) plus `registerResponse` for the initial 201 challenge.
+ * Set `overrides.autoVerify = false` to stop after registration.
+ */
 async function registerUser(overrides = {}) {
-  const email = overrides.email || uniqueEmail();
-  const username = overrides.username || uniqueUsername();
+  const { autoVerify = true, ...rest } = overrides;
+  const email = rest.email || uniqueEmail();
+  const username = rest.username || uniqueUsername();
   const payload = {
-    name: 'Test Runner',
+    name: 'Rylen Tester',
     username,
     email,
     password: DEFAULT_PASSWORD,
     acceptTerms: true,
-    ...overrides,
+    ...rest,
   };
 
-  const response = await request(app).post('/api/auth/register').send(payload);
+  const registerResponse = await request(app).post('/api/auth/register').send(payload);
+  let response = registerResponse;
+
+  if (autoVerify && registerResponse.status === 201 && registerResponse.body?.data?.requiresVerification) {
+    const code = registerResponse.body.data.devCode;
+    if (code) {
+      response = await request(app).post('/api/auth/verify-email').send({ email: payload.email, code });
+    }
+  }
+
   return {
     response,
+    registerResponse,
     payload,
     token: response.body?.data?.token,
-    user: response.body?.data?.user,
+    user: response.body?.data?.user || registerResponse.body?.data?.user,
+    devCode: registerResponse.body?.data?.devCode,
   };
 }
 

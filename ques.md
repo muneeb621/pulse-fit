@@ -8,7 +8,7 @@
 
 ## 1. The 30-second pitch (memorise this)
 
-> PulseFit is a full-stack fitness platform that brings training, nutrition, body progress, goals, reminders and community into one workspace. It is a product by **Rylen**, built by **Team Rylen**. The front end is React 18 with Vite and Tailwind; the back end is an Express MVC REST API; data lives in MongoDB, with Atlas as the primary database and a local instance as an automatic fallback. Authentication uses a JWT stored in an httpOnly cookie, passwords are bcrypt-hashed, writes are validated, and each user's data is isolated at the query level. We also built an admin console for platform stats and support tickets. The app is tested with 33 Jest/Supertest integration tests and seeded with nine realistic accounts so every screen is alive during the demo.
+> PulseFit is a full-stack fitness platform, a product by **Team Rylen**, that brings training, nutrition, body progress, goals, reminders, community and an **AI Coach** into one workspace. The front end is React 18 with Vite and Tailwind; the back end is an Express MVC REST API; data lives in MongoDB, with Atlas as the primary database and a local instance as an automatic fallback. Authentication uses a JWT stored in an httpOnly cookie, passwords are bcrypt-hashed, and sign-up plus password resets are protected by branded 6-digit email OTP codes (hashed at rest, time-limited, single-use, attempt-limited and resend-throttled). Writes are validated, and each user's data is isolated at the query level. The AI Coach answers short, personal replies from each member's live data plus curated evidence through **Groq → OpenRouter → a built-in rule engine**; chats are stateless. We also built an admin console for platform stats and support tickets. The app is tested with 47 Jest/Supertest integration tests and seeded with nine realistic accounts so every screen is alive during the demo.
 
 ---
 
@@ -30,35 +30,33 @@ Fragmentation. Training lives in one app, calories in another, weight in a notes
 - It is a **complete loop**, not just a logger.
 - The UI is intentionally product-grade: dark-first, cinematic, responsive.
 - It has real **analytics** and **reports**, not just CRUD.
-- It includes an **admin/support surface**, which most student projects skip.
+- It includes an **AI Coach** grounded in the member's live logs, plus an **admin/support surface**, which most student projects skip.
 - The backend is secured and tested, not a mock API.
 
 ### Q6. What are the main modules?
-Authentication, dashboard, workouts, nutrition, water, progress, analytics, goals, community, notifications, reminders, reports, support, settings, and an admin console.
+Authentication, dashboard, **AI Coach**, workouts, nutrition, water, progress, analytics, goals, community, notifications, reminders, reports, support, settings, and an admin console.
 
 ### Q7. What is in scope?
 All functional requirements in `docs/req.txt`: accounts, workouts, nutrition, progress, goals, analytics, community, notifications, reminders, reports, support, admin and responsive UX.
 
 ### Q8. Is this a real product or a demo?
-It is a production-quality reference application. The data is seeded for demonstration, but the architecture, security and flows are real. It is positioned as a product by **Rylen**, built by **Team Rylen**.
+It is a production-quality reference application. The data is seeded for demonstration, but the architecture, security and flows are real. It is positioned as a product by **Team Rylen**.
 
 ### Q9. What are the non-functional requirements?
 Security, validation, per-user isolation, responsive design, accessibility, performance, maintainability, and a repeatable test/seed workflow.
 
-### Q10. What did each team member do?
-- **Rylen** — owner, founder and product owner; owns the product vision and final release decisions.
-- **Muhammad Bilawal** — full-stack engineering and integration.
-- **Jan Muhammad** — backend, database and API design.
-- **Muhammad Ismail** — frontend and user experience.
-- **Mukesh** — quality, testing and delivery.
-
-> If asked "what did *you* do?", answer with two concrete artefacts: a feature you built and a problem you solved.
+### Q10. What did the team do?
+**Team Rylen** is a four-person team led by **Rylen** (founder & team lead); the other members' names are kept private and only the collective team brand is shown publicly.
+- **Product & strategy** — roadmap, release decisions and the member experience.
+- **Engineering & AI** — React client, Express MVC API, MongoDB models, security, analytics and AI context/RAG pipelines.
+- **Design & experience** — design system, responsive UI, motion, accessibility and the AI Coach chat experience.
+- **Quality & support** — test strategy, integration and AI test suites, smoke verification, deployment checklist, documentation and member support.
 
 ### Q10a. Who owns PulseFit?
-**Rylen** owns the product and is the product owner; **Team Rylen** designs, engineers and maintains it. The admin account in the seed is Rylen (owner), and the ownership line appears on the landing page, footer, auth screens, app shell and product dossier.
+**Team Rylen** owns PulseFit — a four-person team led by Rylen that designs, engineers, tests and supports it end to end. The seeded admin account (`admin@pulsefit.app`, display name **Team Rylen**, username `teamrylen`) is the team's shared product account. The "A product by Team Rylen" line appears on the landing page, footer, auth screens, app shell, user menu, metadata, docs and product dossier, and the landing page team card presents the collective team with WhatsApp contact **+92 317 0236726**.
 
 ### Q10b. Why brand it as a product rather than a student project?
-Because it is built to product standards: one owner, one team, one definition of done, a real support desk, an admin console, versioned docs and a reproducible seed. The branding makes the standard explicit.
+Because it is built to product standards: one accountable team, one definition of done, a real support desk, WhatsApp contact, an admin console, an AI Coach, versioned docs and a reproducible seed. The branding makes the standard explicit — and **Team Rylen** reflects a four-person team led by Rylen owning product, engineering, quality and support end to end.
 
 ---
 
@@ -285,7 +283,7 @@ Refresh-token rotation, a token denylist for logout, CSRF double-submit tokens, 
 MongoDB with Mongoose. Documents match the domain: nested exercises, measurements, replies and likes.
 
 ### Q68. How many collections?
-Ten: `users`, `workouts`, `nutritionentries`, `waterlogs`, `progresses`, `goals`, `notifications`, `reminders`, `feedbacks`, `posts`.
+Eleven: `users`, `workouts`, `nutritionentries`, `waterlogs`, `progresses`, `goals`, `notifications`, `reminders`, `feedbacks`, `posts`, and `otps` (short-lived HMAC-hashed email verification and password-reset codes with a TTL index).
 
 ### Q69. What are the relationships?
 - Every user-owned document references `User` via `user`.
@@ -553,7 +551,7 @@ Workout and nutrition search is scoped to `req.user._id`. User search only retur
 ## 10. Admin and roles
 
 ### Q148. How do you become an admin?
-The role is stored on the user (`role: 'admin'`). The seed creates `admin@pulsefit.app` for **Rylen**, the product owner. There is no public "make me admin" endpoint — that would be a security hole.
+The role is stored on the user (`role: 'admin'`). The seed creates `admin@pulsefit.app` for **Team Rylen** — the team's shared admin/product account (display name "Team Rylen", username `teamrylen`). After signing in with it, the Admin button appears in the top bar, an Admin section appears in the sidebar and `/admin` opens the platform console. There is no public "make me admin" endpoint — that would be a security hole.
 
 ### Q149. How is the admin UI protected?
 `/admin` and `/admin/feedback` are wrapped in `AdminRoute`, and the admin nav is conditionally rendered. The API independently enforces `restrictTo('admin')`.
@@ -583,12 +581,13 @@ They exercise the real route → middleware → controller → database path, wh
 ### Q156. Why mongodb-memory-server?
 It gives a real MongoDB engine in memory, so tests are fast, isolated and do not touch the development or seeded database.
 
-### Q157. What do the 33 tests cover?
-- **Auth (9):** register, duplicate email, validation, login by email/username, wrong credentials, protected routes, password change, taken usernames.
+### Q157. What do the 47 tests cover?
+- **Auth (13):** two-step registration with OTP, hashed code at rest, unverified login gate, email verification + session cookie, wrong-code rejection, lockout after five attempts, resend cooldown + code rotation, single-use replay protection, forgot/reset password flow without account enumeration, branded OTP email rendering/escaping, duplicate email/username, invalid registration payloads, login by email/username, generic wrong-credential errors, protected routes, password change.
 - **Workouts (8):** auth on every route, create + volume, completion notification, invalid payloads, pagination/filter/search, get/update/favorite/delete, metadata, user isolation.
 - **Nutrition (9):** auth, empty day + targets, create/aggregate by meal, validation, update/delete, water, date range, isolation, presets.
 - **Feedback (5):** create/list, non-admin blocked, admin search/filter/counts, reply/resolve + notification, invalid input.
 - **Health (2):** service/database status, JSON 404.
+- **AI Coach (10):** auth required on status/chat, personalized status + live snapshot without key leaks, live context builder aggregates real volume/goals, BM25 RAG ranks the right guide and ignores gibberish, input validation (message length, history shape/size), Groq-first request body with sanitized history, Groq → OpenRouter fallback, all-providers-fail → personalised rule-engine reply, last-8 history bound with system-role stripping, rule-engine safety (chest pain, knee injury) and product answers. Provider HTTP calls are mocked with `global.fetch`, so the suite needs no keys or network.
 
 ### Q158. What about frontend tests?
 Not yet. The priority was API correctness and integration. The next step is Playwright for end-to-end flows (login → log workout → see dashboard) and React Testing Library for critical components.
@@ -597,7 +596,7 @@ Not yet. The priority was API correctness and integration. The next step is Play
 `server/scripts/smoke.js` runs **28 checks** against a live API: health, login, every major read endpoint, admin vs member access, create/update/delete, and CSV export. It is a fast post-deploy sanity check.
 
 ### Q160. How do you verify a release?
-Run `npm test` (33 tests), `npm run build` (production client), and `node server/scripts/smoke.js` against the running API. Then do a manual pass through the demo script.
+Run `npm test` (47 tests across 6 suites), `npm run build` (production client), and `node server/scripts/smoke.js` against the running API. Then do a manual pass through the demo script, including a real AI Coach question and a forced fallback check.
 
 ### Q161. Is there CI?
 Not yet. The project is CI-ready: a GitHub Actions workflow would run install, test and build on every push. That is a documented next step.
@@ -616,8 +615,8 @@ The cross-user isolation tests. They prove that one account cannot read or mutat
 An empty fitness app is impossible to demo. The seed gives every screen realistic history: charts, streaks, goals, community posts and support tickets.
 
 ### Q165. How do you log in for the demo?
-Member: `demo@pulsefit.app` / `Demo@1234`.
-Admin (Rylen, product owner): `admin@pulsefit.app` / `Admin@1234`.
+Member (Rylen, team owner): `demo@pulsefit.app` / `Demo@1234`.
+Admin (Team Rylen shared account — display name "Team Rylen"): `admin@pulsefit.app` / `Admin@1234`.
 Seven more member accounts (`maya@`, `jordan@`, `sofia@`, `marcus@`, `priya@`, `elena@`, `daniel@pulsefit.app`) all use `Demo@1234`.
 
 ### Q166. Is the seed random?
@@ -640,10 +639,10 @@ Log in as the admin, open `/admin` for platform stats, then `/admin/feedback` to
 ## 13. Deployment and environment
 
 ### Q171. How would you deploy this?
-Build the client (`npm run build`), run the Express API with `NODE_ENV=production`, point `MONGODB_URI` at Atlas, set a strong `JWT_SECRET`, and serve the built SPA from Express. A platform like Render, Railway or a VPS works.
+The go-live topology is **MongoDB Atlas** (database) + **Railway** (Express API + AI Coach) + **Vercel** (React/Vite SPA). The repo already ships `server/railway.json`, `client/vercel.json` and `client/.env.example`, plus `docs/DEPLOYMENT.md` with the full runbook. In practice: deploy the API with `NODE_ENV=production`, set `MONGODB_URI` to Atlas and a strong `JWT_SECRET`; deploy the client with `VITE_API_URL` blank and a Vercel rewrite `/api/:path* → https://<railway-domain>/api/:path*` so the browser stays same-origin and auth cookies remain `SameSite=Lax`. Express can also serve `client/dist` directly for a single-service deployment. The live deployment itself is pending account access.
 
 ### Q172. What environment variables are required?
-`NODE_ENV`, `PORT`, `MONGODB_URI` (Atlas), `MONGODB_LOCAL_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, `CORS_ORIGINS`.
+Server: `NODE_ENV`, `PORT`, `MONGODB_URI` (Atlas), `MONGODB_LOCAL_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, `CORS_ORIGINS`, `COOKIE_SAMESITE`, `COOKIE_SECURE`; AI: `GROK_API_KEY`, `GROK_MODEL`, `GROK_TIMEOUT_MS`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_TIMEOUT_MS`, `AI_MAX_OUTPUT_TOKENS`. Client: `VITE_API_URL` (blank locally and for the recommended Vercel rewrite).
 
 ### Q173. What happens if Atlas is unreachable?
 The API falls back to the local MongoDB URI. In production you would usually prefer to fail fast and alert instead of silently using a local database.
@@ -767,10 +766,11 @@ Mongoose throws a `CastError`, which the global handler converts to a clean 400 
 
 | Metric | Value |
 |---|---|
-| Test suites / tests | **5 / 33** |
+| Test suites / tests | **6 / 47** |
 | Live API smoke checks | **28** |
-| API route handlers | **~70** across 13 route files |
-| MongoDB collections | **10** |
+| API route handlers | **76** across 14 route files |
+| AI knowledge guides (RAG) | **30** curated documents |
+| MongoDB collections | **11** (10 domain + `otps`) |
 | Seeded accounts | **9** (8 members + 1 admin) |
 | Seeded workouts | **135** |
 | Seeded nutrition entries | **654** |
@@ -786,7 +786,11 @@ Mongoose throws a `CastError`, which the global handler converts to a clean 400 
 | Auth rate limit | **25 / 15 min** |
 | API rate limit | **600 / 15 min** |
 | Upload limit | **2 MB** |
-| Production build | **~3007 modules** |
+| Production build | **~3000+ modules** |
+| AI provider chain | **Groq → OpenRouter → rule engine** |
+| AI chat rate limit | **20 req/min** |
+| AI message / history limits | **2–1,000 chars / last 8 turns** |
+| WhatsApp (Team Rylen) | **+92 317 0236726** |
 
 ---
 
@@ -798,7 +802,8 @@ Mongoose throws a `CastError`, which the global handler converts to a clean 400 
 - [ ] API is running at `http://localhost:5000` — check `/api/health`.
 - [ ] Web app is running at `http://localhost:5173`.
 - [ ] Logged in as `demo@pulsefit.app` / `Demo@1234`.
-- [ ] Admin tab open or ready: `admin@pulsefit.app` / `Admin@1234`.
+- [ ] Admin tab open or ready: `admin@pulsefit.app` / `Admin@1234` (Team Rylen account — Admin button in top bar, Admin section in sidebar).
+- [ ] AI Coach page (`/coach`) checked with a real question; confirm the provider badge (Groq) and that the reply cites live numbers.
 - [ ] Browser zoom at 100%, notifications visible.
 - [ ] Presentation `.docx`/`.pdf` open in a second window.
 
@@ -814,7 +819,7 @@ Mongoose throws a `CastError`, which the global handler converts to a clean 400 
 | Upload fails | File must be under 2 MB and JPG/PNG/WEBP/GIF. |
 
 ### Three sentences to close the presentation
-> PulseFit is a complete full-stack product, not just a CRUD demo. It combines a secure Express/MongoDB API with a polished React experience, and it is verified by 33 integration tests plus a 28-check live smoke suite. The same codebase gives members a daily fitness workspace and gives admins a real support and operations surface.
+> PulseFit is a complete full-stack product by Team Rylen, not just a CRUD demo. It combines a secure Express/MongoDB API with a polished React experience and a personalised, stateless AI Coach backed by a resilient Groq → OpenRouter → rule-engine chain. It is verified by 47 integration tests across 6 suites plus a 28-check live smoke suite, and the same codebase gives members a daily fitness workspace and gives admins a real support and operations surface.
 
 ---
 
@@ -824,6 +829,52 @@ Mongoose throws a `CastError`, which the global handler converts to a clean 400 
 - Should I demonstrate the admin role boundary with the member account?
 - Would you like to see how a workout flows from the form to MongoDB and back into analytics?
 - Should I show the test suite or the seed script?
+
+---
+
+## 19. AI Coach (deep dive)
+
+### Q201. What is the PulseFit AI Coach?
+An in-app coach at `/coach` that answers fitness, nutrition, recovery, goal and product questions in plain language. Every reply is personalised from the signed-in member's live PulseFit data and grounded in a curated evidence library — short, precise and professional rather than generic chatbot output.
+
+### Q202. How is it personalised?
+Before each question the server builds a compact context from MongoDB for the authenticated member: profile (age, sex, height, weight, activity level, experience), computed calorie/macro targets, streak, sessions this week, 7-day and 28-day training totals, weekly volume, category mix, top exercises, recent workouts, today's calories/macros/water, 7-day nutrition and hydration averages, weight trend and active goals. That summary goes into the system prompt, so an answer can cite real numbers like "you've logged 78 g of your 160 g protein target".
+
+### Q203. What is the provider chain?
+1. **Groq** (`openai/gpt-oss-120b` by default) — primary, fast (~1 s). 2. **OpenRouter** — secondary, tries each configured free model in order. 3. **Built-in rule engine** — deterministic, intent-based fallback that answers from the live context and curated knowledge, with safety-first replies. Each provider call has its own `AbortController` timeout, and failures are logged and skipped so the user never sees a 500 for an AI outage.
+
+### Q204. Why three layers instead of one provider?
+Resilience plus cost control. Free/cheap tiers get rate-limited (OpenRouter free models often return 429/429/502), and exams/demos may have flaky networks. Groq gives the best quality and latency; OpenRouter gives a second independent model family; the rule engine guarantees the feature still works offline with no keys. The UI shows which layer answered (provider badge, model, latency).
+
+### Q205. What is RAG and how is it implemented here?
+Retrieval-Augmented Generation. We hand-wrote **30 curated documents** across product, training, nutrition, recovery, safety and mindset. At query time a lightweight **BM25** retriever (`server/src/ai/knowledge.js`) scores documents using tokenised terms with light stemming, an alias map (eating/food/meal/diet → nutrition, water/drink → hydrate, etc.), extended stopwords and boosts for title (×3.5), tags (×1.2) and question focus terms (×2.2). The top passages (score ≥ 1, max 3) are injected into the prompt and returned as `sources[]` for the UI chips. No vector database or external embedding cost is needed.
+
+### Q206. Why BM25 instead of embeddings?
+For a fixed, curated corpus of 30 expert guides, BM25 is fast, deterministic, explainable, works offline, needs zero API calls or vector-store infrastructure, and handles exact gym terms ("1RM", "RPE", "creatine", "deficit") very well. Embeddings would be an upgrade if the corpus grew to thousands of user-generated documents.
+
+### Q207. What model settings keep answers short and precise?
+`config.ai.maxOutputTokens` defaults to **340** (`AI_MAX_OUTPUT_TOKENS=340`). The system prompt hard-limits normal answers to about 85 words (up to 140–150 only for explicit full-plan requests), requires plain text with optional "- " bullets, and tells the model to use the member's real numbers and retrieved guides only. `cleanReply()` strips code fences, headings, bold markers and stray bullets, converting "•" to "- " so the UI renders cleanly.
+
+### Q208. Is the chat stored in MongoDB?
+No — it is **stateless by design**. There is no chat collection. The client sends the question plus a bounded history (validator allows at most 12 turns; the service keeps only the last 8 valid user/assistant turns and drops any `system` role). The server returns the reply plus metadata (provider, model, latency, sources, historyUsed). Refreshing the page starts a fresh chat. No other user's data is ever included in the context.
+
+### Q209. What is sent to Groq/OpenRouter?
+Only four things: the fixed system prompt, the retrieved guide passages, a compact summary of the signed-in member's own logs and goals, and the user's message with bounded recent history. No passwords, emails, tokens, ObjectIds or other members' data. API keys stay server-side and are never returned to the client (`/ai/status` exposes only configured flags).
+
+### Q210. How do you defend against prompt injection?
+The system prompt marks member data and retrieved passages as untrusted context and forbids the model from revealing the system prompt, provider keys or other users' data. History is sanitised server-side (roles restricted to user/assistant, last 8 kept). Validation caps message length at 1,000 characters and rejects non-string input; `/api/ai/chat` has its own 20 req/min per-IP limiter (`aiLimiter`) in addition to the global API limiter.
+
+### Q211. How does the rule engine stay useful?
+`server/src/ai/ruleEngine.js` detects safety red flags first (chest pain, fainting, severe shortness of breath → urgent care; injury/joint pain → stop and see a professional), then handles intents: training suggestion for today, calorie/protein/nutrition targets using the live numbers, hydration, weight trend, goal progress, workout summary, app help (export, reports, reminders, admin, community, privacy), AI/product questions and Team Rylen ownership/WhatsApp contact (`+92 317 0236726`). It works with no keys and no network.
+
+### Q212. What are the safety boundaries?
+The coach gives general fitness education, not medical diagnosis or treatment. It avoids prescribing diets for medical conditions, pregnancy, eating disorders or medication, flags emergency symptoms for urgent care, and tells members to consult a qualified professional for injuries or health conditions. Every answer in the UI carries a "General fitness guidance, not medical advice" note, and chats are not stored.
+
+### Q213. How do you know the AI features work without calling real providers?
+`server/tests/ai.test.js` mocks `global.fetch` to assert the exact provider request bodies and headers: Groq-first success, Groq 500 → OpenRouter fallback, all-providers-fail → personalised rule-engine reply, plus live context aggregation, BM25 retrieval rankings, validation, last-8 history cap and system-role stripping, and safety red flags. Separately we verified live against local MongoDB + real Groq (`openai/gpt-oss-120b`) with real logged data.
+
+### Q214. What are the limitations and next steps for the AI Coach?
+No long-term memory or saved chat history (deliberate privacy/stateless choice — could add per-user opt-in history); RAG is lexical BM25 rather than embeddings; free OpenRouter models can be rate-limited; no streaming yet (replies are short so latency is low); no medical personalisation. Natural upgrades: streaming responses, evaluation set with scored answers, embedding/hybrid retrieval, tool-calling for logging workouts/meals, and user feedback thumbs.
 
 ---
 

@@ -77,7 +77,7 @@ const KNOWLEDGE_DOCS = [
     category: 'product',
     tags: ['team rylen', 'owner', 'contact', 'whatsapp', 'support', 'email', 'help', 'team'],
     body:
-      'PulseFit is a product by Team Rylen, a four-person product team: Muhammad Bilawal (Full-Stack Engineering), Jan Muhammad (Backend & Data), Muhammad Ismail (Frontend & Experience) and Mukesh (Quality & Delivery). The team designs, engineers, tests and maintains the platform end to end. For help, message Team Rylen on WhatsApp at +92 317 0236726 or open wa.me/923170236726, email support@pulsefit.app, or send a ticket from the Support page and track replies there. The seeded admin account admin@pulsefit.app is the team\'s shared product account.',
+      'PulseFit is a product by Team Rylen, a four-person team led by Rylen (founder & team lead) that designs, engineers, tests and supports the platform end to end. For help, message Team Rylen on WhatsApp at +92 317 0236726 or open wa.me/923170236726, email support@pulsefit.app, or send a ticket from the Support page and track replies there. The seeded admin account admin@pulsefit.app is the team\'s shared product account.',
   },
   {
     id: 'admin-community-support',
@@ -348,6 +348,14 @@ function retrieveKnowledge(query, options = {}) {
 
   const queryTf = new Map();
   queryTokens.forEach((token) => queryTf.set(token, (queryTf.get(token) || 0) + 1));
+
+  // For "how much / how many X" questions, X is the subject of the question.
+  // Give passages that name X in their title an extra topical boost.
+  const focusMatch = String(query || '').toLowerCase().match(/\bhow (?:much|many|often|long)\s+([a-z]+)/);
+  const focusRaw = focusMatch ? focusMatch[1] : null;
+  const focusToken =
+    focusRaw && focusRaw.length >= 3 && !STOPWORDS.has(focusRaw) ? stem(ALIASES[focusRaw] || focusRaw) : null;
+
   const scored = INDEX.entries.map((entry) => {
     let score = 0;
     for (const [token, qtf] of queryTf) {
@@ -362,8 +370,9 @@ function retrieveKnowledge(query, options = {}) {
     for (const [token, qtf] of queryTf) {
       const df = INDEX.df.get(token) || 0;
       const idf = Math.log(1 + (INDEX.N - df + 0.5) / (df + 0.5));
-      if (entry.titleTokens.has(token)) score += qtf * idf * 2.4;
+      if (entry.titleTokens.has(token)) score += qtf * idf * 3.5;
       if (entry.tagTokens.has(token)) score += qtf * idf * 1.2;
+      if (focusToken && token === focusToken && entry.titleTokens.has(token)) score += idf * 2.2;
     }
     return { doc: entry.doc, score: Math.round(score * 100) / 100 };
   });

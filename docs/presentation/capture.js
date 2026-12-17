@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const BASE = 'http://localhost:5173';
+const BASE = process.env.PULSEFIT_BASE || 'http://localhost:5173';
 const OUT = path.join(__dirname, 'shots');
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -78,6 +78,26 @@ async function go(page, route, wait = 1900) {
   await shot(page, '11-reports');
   await go(page, '/notifications', 2000);
   await shot(page, '12-notifications');
+
+  // AI Coach with a completed answer and source chips
+  await go(page, '/coach', 2600);
+  try {
+    await page.waitForSelector('button.chip', { timeout: 12000 });
+    await page.click('button.chip');
+    await page.waitForFunction(
+      () => {
+        const log = document.querySelector('[role="log"]');
+        if (!log) return false;
+        const bubbles = log.querySelectorAll('.rounded-2xl');
+        return bubbles.length >= 3 && !document.querySelector('[aria-label="PulseFit Coach is typing"]');
+      },
+      { timeout: 45000 }
+    );
+    await sleep(900);
+  } catch (err) {
+    console.log('coach capture note:', err.message);
+  }
+  await shot(page, '16-ai-coach');
 
   // Mobile member view
   const mobile = await browser.newPage();

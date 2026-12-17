@@ -28,6 +28,9 @@ const protect = asyncHandler(async (req, _res, next) => {
 
   const user = await User.findById(payload.sub);
   if (!user) throw new AppError('Account no longer exists', 401);
+  if (user.isVerified === false) {
+    throw new AppError('Verify your email to continue.', 403, undefined, { code: 'EMAIL_NOT_VERIFIED' });
+  }
 
   req.user = user;
   next();

@@ -37,6 +37,9 @@ const userSchema = new mongoose.Schema(
     },
     password: { type: String, required: true, minlength: 8, select: false },
     role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    // Seeded/legacy accounts default to verified; self-registered accounts are
+    // created with `isVerified: false` and must confirm a 6-digit email code.
+    isVerified: { type: Boolean, default: true },
 
     avatar: { type: String, default: '' },
     bio: { type: String, default: '', maxlength: 300 },
@@ -132,6 +135,7 @@ userSchema.methods.toPublicJSON = function toPublicJSON(options = {}) {
     ...base,
     email: this.email,
     role: this.role,
+    isVerified: this.isVerified,
     dateOfBirth: this.dateOfBirth,
     gender: this.gender,
     heightCm: this.heightCm,

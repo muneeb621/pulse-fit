@@ -65,7 +65,7 @@ function appHelpAnswer(text, ctx) {
   const { profile, targets, today, week, streak, nutrition7d, progress } = ctx;
 
   if (/\b(whatsapp|contact|email|team rylen|who (built|made|owns|created)|owner|support (page|team|ticket)|get support|send (a )?ticket|phone|human)\b/i.test(text)) {
-    return 'PulseFit is a product by Team Rylen — Muhammad Bilawal (Full-Stack Engineering), Jan Muhammad (Backend & Data), Muhammad Ismail (Frontend & Experience) and Mukesh (Quality & Delivery). For help, message the team on WhatsApp at +92 317 0236726 (wa.me/923170236726), email support@pulsefit.app, or send a ticket from the Support page.';
+    return 'PulseFit is a product by Team Rylen — a four-person team led by Rylen (founder & team lead) that designs, engineers, tests and supports the platform end to end. For help, message Team Rylen on WhatsApp at +92 317 0236726 (wa.me/923170236726), email support@pulsefit.app, or send a ticket from the Support page.';
   }
 
   if (/\b(export|download|report|csv|pdf|json|delete (my )?account|close my account)\b/i.test(text)) {

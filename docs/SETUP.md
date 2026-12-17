@@ -53,9 +53,32 @@ cp server/.env.example server/.env
 | `MONGODB_LOCAL_URI` | `mongodb://127.0.0.1:27017/pulsefit` | Local fallback database. |
 | `JWT_SECRET` | dev-only value | **Must** be a long random string in production. |
 | `JWT_EXPIRES_IN` | `7d` | Session lifetime. |
-| `CORS_ORIGINS` | *(empty)* | Comma-separated extra allowed origins. |
+| `CORS_ORIGINS` | *(empty)* | Comma-separated extra allowed origins (e.g. Vercel preview URLs). |
+| `COOKIE_SAMESITE` | `lax` | `lax` for same-origin (incl. Vercel rewrite → Railway); `none` only for direct cross-site API calls, which also requires HTTPS. |
+| `COOKIE_SECURE` | auto | Forced `true` in production; can be set explicitly. |
+| `GROK_API_KEY` | *(empty)* | Primary AI Coach provider key (`gsk_…`). Optional. |
+| `GROK_MODEL` | `openai/gpt-oss-120b` | Groq model. |
+| `GROK_TIMEOUT_MS` | `18000` | Groq request timeout. |
+| `OPENROUTER_API_KEY` | *(empty)* | Secondary AI Coach provider key. Optional. |
+| `OPENROUTER_MODEL` | two free models | Comma-separated candidates tried in order. |
+| `OPENROUTER_TIMEOUT_MS` | `9000` | Per-model timeout. |
+| `AI_MAX_OUTPUT_TOKENS` | `340` | Caps answer length. |
+| `SMTP_HOST` | `smtp-relay.brevo.com` | SMTP server for OTP delivery (Brevo transactional SMTP; Gmail: `smtp.gmail.com`). |
+| `SMTP_PORT` | `587` | SMTP port (587 with STARTTLS for Brevo; 465 for implicit TLS e.g. Gmail). |
+| `SMTP_SECURE` | `false` | Implicit TLS flag (`false` on port 587; `true` on port 465). |
+| `SMTP_USER` | *(empty)* | SMTP login shown by your provider (Brevo SMTP login). |
+| `SMTP_PASS` | *(empty)* | SMTP key/password (Brevo SMTP key or Gmail App Password). **Required for real OTP email.** |
+| `MAIL_FROM_NAME` | `Team Rylen` | Visible sender name on OTP emails. |
+| `MAIL_FROM_EMAIL` | *(empty → SMTP_USER)* | Sender envelope address on OTP emails. |
+| `OTP_TTL_MINUTES` | `10` | One-time code lifetime. |
+| `OTP_MAX_ATTEMPTS` | `5` | Wrong-code attempts before lockout. |
+| `OTP_RESEND_COOLDOWN_SEC` | `60` | Minimum seconds between code sends per email + purpose. |
 
-The server loads `server/.env` explicitly, so it works no matter which directory you start it from.
+The server loads `server/.env` explicitly, so it works no matter which directory you start it from. The client reads `client/.env` (`VITE_API_URL`, optional) — leave it blank locally because Vite proxies `/api` to port 5000.
+
+**AI Coach keys are optional.** Without them (or when a provider is down or rate-limited), the coach falls back to OpenRouter and then to a built-in rule engine that answers from the member's live data.
+
+**SMTP is required for real OTP delivery in production.** With SMTP configured, verification and password-reset codes are emailed with Team Rylen branding. Without it, local development logs the code to the server console (and exposes `devCode` in API responses outside production); production never returns codes and surfaces a safe `503` if mail cannot be sent.
 
 > **Production guard:** the server refuses to start with `NODE_ENV=production` unless `JWT_SECRET` is set.
 
@@ -113,15 +136,15 @@ npm run seed
 The seed script:
 
 - **Resets all application data** across every collection, then rebuilds the dataset from scratch (safe to re-run).
-- Creates 9 accounts — 8 member personas and 1 admin — with a consistent social graph.
+- Creates 9 accounts — 8 member personas (led by Rylen, the team owner) and 1 admin — with a consistent social graph.
 - Seeds 30 days of varied activity: 135 workouts, 654 nutrition entries, 97 water logs, 77 progress check-ins, 27 goals, 21 reminders, 17 notifications, 10 community posts, 6 feedback tickets and matching engagement.
 - Uses deterministic data so the demo looks the same on every machine.
 
 Output confirms the demo credentials:
 
 ```
-Member:  demo@pulsefit.app / Demo@1234
-Admin:   admin@pulsefit.app / Admin@1234   (Rylen, product owner)
+Primary demo: demo@pulsefit.app / Demo@1234  (display name: Rylen, team owner)
+Admin:         admin@pulsefit.app / Admin@1234   (Team Rylen shared admin account)
 ```
 
 > This is a **full reset**: any accounts or records you created in the database are removed. Do not run it against a database that holds real data.
@@ -155,7 +178,7 @@ All member accounts use the password `Demo@1234`.
 
 | Role | Email | Password |
 |---|---|---|
-| Demo member (Alex Carter) | `demo@pulsefit.app` | `Demo@1234` |
+| Demo member (Rylen, owner) | `demo@pulsefit.app` | `Demo@1234` |
 | Maya Lin | `maya@pulsefit.app` | `Demo@1234` |
 | Jordan Blake | `jordan@pulsefit.app` | `Demo@1234` |
 | Sofia Reyes | `sofia@pulsefit.app` | `Demo@1234` |
@@ -163,9 +186,9 @@ All member accounts use the password `Demo@1234`.
 | Priya Nair | `priya@pulsefit.app` | `Demo@1234` |
 | Elena Rossi | `elena@pulsefit.app` | `Demo@1234` |
 | Daniel Kim | `daniel@pulsefit.app` | `Demo@1234` |
-| **Admin** (Rylen, owner) | `admin@pulsefit.app` | `Admin@1234` |
+| **Admin** (Team Rylen shared account) | `admin@pulsefit.app` | `Admin@1234` |
 
-Or create a fresh account at `/register`.
+Or create a fresh account at `/register`. Team Rylen can also be reached on WhatsApp at **+92 317 0236726** ([wa.me/923170236726](https://wa.me/923170236726)).
 
 ---
 
@@ -222,21 +245,25 @@ The API listens on `PORT` (default `5000`).
 - [ ] `MONGODB_URI` points to Atlas (or a managed MongoDB).
 - [ ] Atlas network access is restricted to your server.
 - [ ] `CLIENT_URL` and `CORS_ORIGINS` match the deployed origin.
+- [ ] Cookie policy matches the topology: `COOKIE_SAMESITE=lax` for same-origin/Vercel rewrite, `none` + HTTPS for direct cross-site calls.
+- [ ] `GROK_API_KEY` and `OPENROUTER_API_KEY` set for the full AI Coach chain (optional — rule engine is the fallback).
 - [ ] HTTPS is terminated in front of Express.
 - [ ] `server/uploads` is persisted or replaced with object storage.
 - [ ] Logs from `server/logs/` are collected/rotated.
+
+> **Going live on Atlas + Railway + Vercel?** Follow the step-by-step runbook, variable tables and post-deploy smoke checklist in [`DEPLOYMENT.md`](DEPLOYMENT.md). The repo ships `server/railway.json`, `client/vercel.json` and `client/.env.example` for this.
 
 ---
 
 ## 10. Project layout (short)
 
 ```
-client/          React app (Vite)
-server/          Express API
-  src/           config · controllers · middleware · models · routes · services · utils · seed
-  tests/         Jest integration tests
+client/          React app (Vite) + vercel.json + .env.example
+server/          Express API + railway.json
+  src/           ai · config · controllers · middleware · models · routes · services · utils · validators · seed
+  tests/         Jest integration tests (6 suites, 47 tests)
   scripts/       smoke.js
-docs/            plan, architecture, API, setup, testing, progress
+docs/            plan, architecture, API, deployment, setup, testing, progress
 ```
 
 ---

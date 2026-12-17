@@ -13,6 +13,7 @@ import {
   Salad,
   Settings,
   ShieldCheck,
+  Sparkles,
   Timer,
   TrendingUp,
   FileText,
@@ -23,6 +24,7 @@ export const NAV_SECTIONS = [
     label: 'Overview',
     items: [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
+      { to: '/coach', label: 'AI Coach', icon: Sparkles, badge: 'AI' },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 },
     ],
   },
@@ -92,6 +94,11 @@ export function NavList({ onNavigate, compact = false, isAdmin = false }) {
               >
                 <item.icon className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
                 <span>{item.label}</span>
+                {item.badge && (
+                  <span className="ml-auto rounded-full border border-brand/25 bg-brand/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-brand">
+                    {item.badge}
+                  </span>
+                )}
               </NavLink>
             ))}
           </div>

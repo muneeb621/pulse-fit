@@ -72,6 +72,9 @@ User 1─┬─* Workout ─* exercises (embedded)
        └─* User (followers / following many-to-many)
 ```
 
+Mongoose models cover 11 collections: the 10 domain collections below plus `otps`, which stores
+short-lived HMAC-hashed email verification and password-reset challenges keyed by `email + purpose`.
+
 Key indexes:
 - `User`: unique `email`, unique `username`
 - `Workout`: `{ user, performedAt: -1 }`, `{ user, category }`, text index on `title/notes/exercises.name`
@@ -79,6 +82,7 @@ Key indexes:
 - `Progress`: `{ user, date: -1 }`
 - `Notification`: `{ user, read, createdAt: -1 }`
 - `Post`: `{ createdAt: -1 }`, tags
+- `Otp`: `{ email, purpose }` lookup, `expiresAt` TTL index (10-minute expiry)
 
 ## 4. Security model
 
@@ -88,7 +92,10 @@ Key indexes:
 | Session | JWT (7d) in `httpOnly`, `sameSite=lax`, `secure` in production cookie; Bearer header also accepted for API clients |
 | Transport | HTTPS assumed in production; helmet headers, HSTS |
 | CSRF posture | SameSite=Lax cookie + JSON-only API + CORS allow-list |
-| Brute force | `express-rate-limit` on `/api/auth/*` (20/15min) and global limiter |
+| Brute force | `express-rate-limit` on auth/OTP write routes (dedicated OTP limiter + login limiter) and a global limiter |
+| Email OTP | 6-digit CSPRNG codes, HMAC-SHA256 hashed at rest, 10-minute TTL, single-use, single active code per email + purpose, 5-attempt lockout, 60-second resend cooldown, rate-limited endpoints |
+| Password reset | Emailed `reset_password` OTP, generic forgot-password response (no account enumeration), old password invalidated, remaining codes cleared, auto sign-in on successful reset |
+| OTP privacy | Team Rylen branded HTML + text email, escaped user input, sender address never in email body/API/UI; production never returns codes and surfaces a safe `503` if SMTP is unavailable |
 | Input | express-validator on every write; Mongoose schema constraints |
 | Authorization | All resources queried with `{ _id, user: req.user._id }`; admin-only routes guarded by role |
 | XSS | React auto-escaping; no `dangerouslySetInnerHTML`; server stores plain text |
@@ -136,12 +143,12 @@ client/src/
 ## 7. Testing strategy
 
 - `jest` + `supertest` + `mongodb-memory-server` (no external DB needed).
-- Coverage focus: auth (register/login/duplicate/validation), authorization (user cannot read another user's data), workouts CRUD + filtering, nutrition totals, health endpoint.
+- Coverage focus (47 tests / 6 suites): OTP registration/verification/lockout/cooldown/reset/email rendering and auth flows, authorization (user cannot read another user's data), workouts CRUD + filtering, nutrition totals, feedback/admin gates, health endpoint and AI Coach provider chain/RAG/live context/safety.
 - Manual QA checklist in `docs/TESTING.md` covers UI, responsiveness, a11y, exports.
 
 ## 8. Deployment (documented, not required to run)
 
 1. `npm run build` → `client/dist`.
-2. Set env: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `PORT`.
+2. Set env: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `PORT`, plus SMTP/OTP variables (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_NAME`, `MAIL_FROM_EMAIL`, `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_COOLDOWN_SEC`).
 3. Express serves static client + API. Put behind HTTPS (Render/Railway/VM + Nginx).
 4. Enable Atlas automated backups + alerts; ship winston logs to a log drain.

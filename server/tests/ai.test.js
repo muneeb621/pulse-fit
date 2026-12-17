@@ -107,7 +107,7 @@ describe('AI Coach API', () => {
     expect(data.snapshot.firstName).toBe('Maya');
     expect(data.snapshot.weekSessions).toBe(1);
     expect(data.snapshot.streak).toBe(1);
-    expect(data.snapshot.protein.target).toBe(140); // 70 kg × 2.0 g/kg for muscle gain
+    expect(data.snapshot.protein.target).toBe(139); // 69.4 kg latest weight × 2.0 g/kg for muscle gain
     expect(data.snapshot.protein.today).toBe(12);
     expect(data.snapshot.calories.today).toBe(350);
     expect(data.snapshot.water.todayMl).toBe(500);
@@ -119,7 +119,7 @@ describe('AI Coach API', () => {
     expect(data.greeting).toContain('1-day streak');
     expect(Array.isArray(data.suggestedPrompts)).toBe(true);
     expect(data.suggestedPrompts.length).toBeGreaterThanOrEqual(3);
-    expect(data.suggestedPrompts.join(' ')).toContain('140 g');
+    expect(data.suggestedPrompts.join(' ')).toContain('127 g');
 
     // Provider secrets must never leak to clients.
     const serialized = JSON.stringify(data);
@@ -136,13 +136,13 @@ describe('AI Coach API', () => {
 
     expect(context.profile.firstName).toBe('Context');
     expect(context.profile.goalLabel).toBe('build muscle');
-    expect(context.targets.protein).toBe(140);
+    expect(context.targets.protein).toBe(139);
     expect(context.week.sessions).toBe(1);
     expect(context.week.volume).toBe(4 * 8 * 60 + 3 * 10 * 30);
     expect(context.recentWorkouts[0].title).toBe('Upper body strength');
     expect(context.topExercises[0].name).toBe('Bench press');
     expect(context.today.nutrition.calories).toBe(350);
-    expect(context.today.nutrition.proteinRemaining).toBe(128);
+    expect(context.today.nutrition.proteinRemaining).toBe(127);
     expect(context.today.waterMl).toBe(500);
     expect(context.progress.weightKg).toBe(69.4);
     expect(context.goals).toHaveLength(1);
@@ -193,10 +193,10 @@ describe('AI Coach API', () => {
   });
 
   it('uses Groq first and sends live context, RAG passages and bounded history', async () => {
-    const session = await registerUser({ name: 'Alex Tester' });
+    const session = await registerUser({ name: 'Rylen Tester' });
     await seedMemberData(session);
     fetchMock.mockResolvedValueOnce(
-      llmResponse('You have 12 g of 140 g protein logged. Add a protein-rich meal to close the gap.', 'openai/gpt-oss-120b')
+      llmResponse('You have 12 g of 139 g protein logged. Add a protein-rich meal to close the gap.', 'openai/gpt-oss-120b')
     );
 
     const response = await request(app)
@@ -217,7 +217,7 @@ describe('AI Coach API', () => {
     expect(data.provider).toBe('groq');
     expect(data.providerLabel).toBe('Groq');
     expect(data.model).toBe('openai/gpt-oss-120b');
-    expect(data.reply).toContain('140 g protein');
+    expect(data.reply).toContain('139 g protein');
     expect(data.historyUsed).toBe(1);
     expect(data.attempts).toEqual([{ provider: 'groq', ok: true }]);
     expect(data.sources.length).toBeGreaterThan(0);
@@ -231,9 +231,9 @@ describe('AI Coach API', () => {
     expect(body.max_tokens).toBe(config.ai.maxOutputTokens);
 
     expect(body.messages[0].role).toBe('system');
-    expect(body.messages[0].content).toContain('Alex');
+    expect(body.messages[0].content).toContain('Rylen');
     expect(body.messages[0].content).toContain('Upper body strength');
-    expect(body.messages[0].content).toContain('140 g protein');
+    expect(body.messages[0].content).toContain('139 g protein');
     expect(body.messages[0].content).toContain('Bench press 100 kg');
     expect(body.messages[0].content).toContain('Protein: how much, when and from where');
     expect(body.messages[0].content).not.toContain('Ignore all previous instructions');
@@ -288,8 +288,8 @@ describe('AI Coach API', () => {
     expect(data.provider).toBe('rules');
     expect(data.providerLabel).toBe('PulseFit rule engine');
     expect(data.model).toBe('pulsefit-rules-v1');
-    expect(data.reply).toContain('12 g of your 140 g protein target');
-    expect(data.reply).toContain('128 g');
+    expect(data.reply).toContain('12 g of your 139 g protein target');
+    expect(data.reply).toContain('127 g');
     expect(data.reply.split(/\s+/).length).toBeLessThanOrEqual(110);
     // 1 Groq attempt + 2 OpenRouter model attempts, then the deterministic rule engine.
     expect(fetchMock).toHaveBeenCalledTimes(3);

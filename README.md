@@ -2,9 +2,11 @@
 
 **Train smarter. Live stronger.**
 
-A product by **Rylen** · Built by **Team Rylen**
+A product by **Team Rylen**
 
-PulseFit is a full-stack fitness tracker that brings training, nutrition, body progress, goals and community into one polished workspace. It is built as a production-quality reference app: React on the front end, an Express MVC API, and MongoDB with Atlas-primary / local-fallback connectivity.
+PulseFit is a full-stack fitness tracker that brings training, nutrition, body progress, goals, community and a deeply personalised **AI Coach** into one polished workspace. It is built as a production-quality reference app: React on the front end, an Express MVC API, and MongoDB with Atlas-primary / local-fallback connectivity.
+
+📱 **WhatsApp Team Rylen:** [+92 317 0236726](https://wa.me/923170236726) · ✉️ **Email:** support@pulsefit.app
 
 ![Stack](https://img.shields.io/badge/React-18-149eca?style=flat-square&logo=react&logoColor=white)
 ![Stack](https://img.shields.io/badge/Express-MVC-111?style=flat-square&logo=express&logoColor=white)
@@ -19,7 +21,7 @@ Most fitness apps either look like a spreadsheet or stop at logging. PulseFit co
 
 - **Log** workouts, meals, water and body check-ins in seconds.
 - **Understand** the patterns through dashboard cards, analytics and charts.
-- **Act** with goals, reminders and streaks.
+- **Act** with goals, reminders and streaks — or ask the **AI Coach** what to do next.
 - **Share** wins and questions with a community of members.
 - **Export** the proof as CSV or a branded PDF.
 
@@ -31,7 +33,7 @@ Everything is backed by a validated REST API with authentication, rate limiting 
 
 | Area | What you get |
 |---|---|
-| **Authentication** | Register, login, logout, password change. JWT in an httpOnly cookie with Bearer support, bcrypt hashing (cost 12), rate-limited credential routes. |
+| **Authentication** | Register, login, logout, password change and email OTP verification. JWT in an httpOnly cookie with Bearer support, bcrypt hashing (cost 12), rate-limited credential routes. Branded 6-digit email codes protect sign-up and password resets: HMAC-hashed at rest, 10-minute expiry, single-use, attempt-limited, 60-second resend cooldown and no code disclosure in production. |
 | **Profile & preferences** | Avatar upload, bio, body stats, fitness goal, activity level, metric/imperial units, dark/light/system theme, notification preferences, privacy controls, JSON data export, account deletion. |
 | **Workouts** | Full CRUD with categories, tags, duration, calories, notes and embedded exercises (sets, reps, weight, distance). Favourites, search, filters, sorting and pagination. |
 | **Nutrition** | Daily meal logging (breakfast/lunch/dinner/snack), calories and macros, water tracking, food presets, per-day and date-range views, calculated calorie/macro targets. |
@@ -43,7 +45,8 @@ Everything is backed by a validated REST API with authentication, rate limiting 
 | **Notifications** | In-app centre with unread counts, mark-one/mark-all read, deep links and deletion. |
 | **Reminders** | Recurring nudges by type, time and weekday, with enable/disable toggles. |
 | **Reports** | Date-range summary, workout detail table, CSV export for workouts/nutrition/progress and a client-side branded PDF. |
-| **Support** | Contact form, FAQ, ticket history with replies and status. |
+| **AI Coach** | `/coach` — personalised chat grounded in live member data (targets, streak, recent workouts, 7-day nutrition and hydration, weight trend, active goals) and a 30-document curated evidence library with BM25 retrieval. Provider chain: **Groq → OpenRouter → built-in rule engine**. Short, precise answers with provider badge, sources and latency; stateless (chats are not stored in MongoDB). |
+| **Support** | Contact form, FAQ, ticket history with replies and status, and direct WhatsApp contact for Team Rylen (+92 317 0236726). |
 | **UX** | Dark-first athletic design, glass cards, lime→aqua accents, Sora + Inter typography, motion, skeletons, empty/error states, toasts, confirm dialogs, keyboard focus rings and a mobile bottom nav. |
 
 A complete requirement-to-implementation map lives in [`docs/PLAN.md`](docs/PLAN.md).
@@ -63,9 +66,13 @@ A complete requirement-to-implementation map lives in [`docs/PLAN.md`](docs/PLAN
 - Mongoose 8 / MongoDB (Atlas or local)
 - JWT, bcryptjs, helmet, CORS allow-list, compression, express-rate-limit
 - express-validator, multer, winston, morgan
+- AI Coach: Node `fetch` provider adapters (Groq + OpenRouter), custom BM25 retriever, deterministic rule engine fallback
 
 **Testing**
-- Jest, Supertest, mongodb-memory-server
+- Jest, Supertest, mongodb-memory-server — 47 tests across 6 suites (incl. OTP security, AI Coach provider chain, RAG, live context and safety)
+
+**Deployment**
+- MongoDB Atlas (database) · Railway (API, `server/railway.json`) · Vercel (web, `client/vercel.json`) — see [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)
 
 ---
 
@@ -96,6 +103,10 @@ cp server/.env.example server/.env
 
 The defaults work in development with a local MongoDB at `mongodb://127.0.0.1:27017/pulsefit`. To use Atlas, set `MONGODB_URI`; PulseFit tries Atlas first and automatically falls back to the local URI if Atlas is unreachable.
 
+To enable the AI Coach providers, add `GROK_API_KEY` (primary) and/or `OPENROUTER_API_KEY` (fallback) to `server/.env`. Keys are optional — without them, the coach answers with the built-in rule engine, which uses the member's live data. `server/.env.example` documents every variable, and `client/.env.example` covers `VITE_API_URL` for split deployments.
+
+For real OTP email delivery, set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASS` in `server/.env` (`server/.env.example` defaults to Brevo transactional SMTP; Gmail SMTP with an App Password also works). Locally without SMTP, codes are printed to the server console and returned as `devCode` outside production; production never exposes codes to the client.
+
 ### 3. Seed demo data (recommended)
 
 ```bash
@@ -124,7 +135,7 @@ All member accounts use the password `Demo@1234`.
 
 | Account | Persona | Email |
 |---|---|---|
-| Demo member | Alex Carter | `demo@pulsefit.app` |
+| Demo member (owner) | Rylen | `demo@pulsefit.app` |
 | Member | Maya Lin | `maya@pulsefit.app` |
 | Member | Jordan Blake | `jordan@pulsefit.app` |
 | Member | Sofia Reyes | `sofia@pulsefit.app` |
@@ -132,9 +143,9 @@ All member accounts use the password `Demo@1234`.
 | Member | Priya Nair | `priya@pulsefit.app` |
 | Member | Elena Rossi | `elena@pulsefit.app` |
 | Member | Daniel Kim | `daniel@pulsefit.app` |
-| **Admin** | Rylen (owner) | `admin@pulsefit.app` |
+| **Admin** | Team Rylen (shared team account) | `admin@pulsefit.app` |
 
-The admin password is `Admin@1234`.
+The admin password is `Admin@1234`. The admin role unlocks the **Admin** button in the top bar, the Admin section in the sidebar and `/admin` (platform stats + support inbox).
 
 ---
 
@@ -168,6 +179,7 @@ pulsefit/
 │   └── vite.config.js
 ├── server/                     # Express MVC API
 │   ├── src/
+│   │   ├── ai/                 # AI Coach: context, knowledge (BM25 RAG), prompts, providers, rules, coachService
 │   │   ├── config/             # Env, logger, database connection
 │   │   ├── controllers/        # HTTP handlers
 │   │   ├── middleware/         # Auth, validation, errors, upload, limits
@@ -175,10 +187,13 @@ pulsefit/
 │   │   ├── routes/             # Route definitions
 │   │   ├── services/           # Analytics, notifications, tokens
 │   │   ├── utils/              # Response, dates, nutrition, CSV
+│   │   ├── validators/         # express-validator rule sets
 │   │   └── seed/               # Demo dataset generator
-│   ├── tests/                  # Integration tests
-│   └── scripts/smoke.js        # Live API smoke test
-├── docs/                       # Plan, architecture, API contract, setup, testing
+│   ├── tests/                  # Integration tests (6 suites, 47 tests)
+│   ├── scripts/smoke.js        # Live API smoke test
+│   └── railway.json            # Railway deploy config
+├── docs/                       # Plan, architecture, API, deployment, setup, testing, viva prep
+├── client/vercel.json          # Vercel deploy config
 └── package.json                # npm workspaces + root scripts
 ```
 
@@ -200,7 +215,10 @@ Core routes:
 
 | Method | Route | Purpose |
 |---|---|---|
-| `POST` | `/api/auth/register`, `/api/auth/login` | Create account / sign in |
+| `POST` | `/api/auth/register` | Create account, send verification OTP |
+| `POST` | `/api/auth/verify-email`, `/api/auth/resend-otp` | Verify email with 6-digit code / request a new code |
+| `POST` | `/api/auth/login` | Sign in (unverified accounts receive `EMAIL_NOT_VERIFIED`) |
+| `POST` | `/api/auth/forgot-password`, `/api/auth/reset-password` | Request reset OTP / set a new password |
 | `GET/PUT` | `/api/users/me` | Read / update profile |
 | `GET/POST` | `/api/workouts` | List / create workouts |
 | `GET/POST` | `/api/nutrition` | Day view / log food |
@@ -210,6 +228,8 @@ Core routes:
 | `GET` | `/api/reports/summary` | Report summary |
 | `GET` | `/api/reports/export` | CSV export |
 | `GET/POST` | `/api/community/posts` | Community feed / create post |
+| `GET` | `/api/ai/status` | AI Coach status, greeting, suggested prompts, live snapshot |
+| `POST` | `/api/ai/chat` | Stateless AI Coach chat (Groq → OpenRouter → rule engine) |
 | `GET` | `/api/search?q=` | Global search |
 
 The full contract, parameters and examples are in [`docs/API.md`](docs/API.md).
@@ -225,11 +245,14 @@ npm test
 The suite spins up an in-memory MongoDB, exercises real HTTP routes through Supertest, and covers:
 
 - Health and 404 behaviour
-- Registration, duplicate handling, login by email/username, session protection, password change
+- Registration (two-step: account created unverified + hashed OTP), duplicate handling, login by email/username, unverified-login gate, email verification, OTP lockout after five wrong attempts, resend cooldown and code rotation, single-use enforcement, forgot/reset password without account enumeration, session protection, password change
+- OTP email rendering: Team Rylen branded HTML + text, output escaping, expiry copy and no sender-address/markup leakage
 - Workout CRUD, validation, filtering, pagination, metadata, completion notifications and cross-user isolation
 - Nutrition CRUD, aggregation, water tracking, ranges, presets and cross-user isolation
+- Feedback tickets, admin moderation, replies and role enforcement
+- AI Coach: auth + validation, live context personalisation, BM25 knowledge retrieval, Groq success, Groq → OpenRouter fallback, all-providers-down → rule engine fallback, bounded history, prompt-injection resistance and safety red flags
 
-See [`docs/TESTING.md`](docs/TESTING.md) for strategy and troubleshooting.
+**47 tests across 6 suites**, all green. See [`docs/TESTING.md`](docs/TESTING.md) for strategy and troubleshooting.
 
 ---
 
@@ -240,23 +263,34 @@ npm run build
 npm run start:prod
 ```
 
-Express serves the built SPA from `client/dist`, with SPA fallback for client routes. Before deploying:
+Express serves the built SPA from `client/dist` in single-service mode, with SPA fallback for client routes. Before deploying:
 
 - Set a strong, unique `JWT_SECRET`.
 - Set `NODE_ENV=production`.
 - Set `MONGODB_URI` to your Atlas cluster and restrict network access.
+- Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_NAME` and `MAIL_FROM_EMAIL` so verification and password-reset codes are delivered. In production, OTP mail failures return a safe `503`; the API refuses to fake delivery.
 - Set `CLIENT_URL` and, if needed, `CORS_ORIGINS`.
 - Serve over HTTPS so the `secure` auth cookie is sent.
+- Add `GROK_API_KEY` / `OPENROUTER_API_KEY` for the AI Coach (optional — the rule engine is the final fallback).
 - Use a process manager or container orchestrator; the server handles `SIGTERM`/`SIGINT` gracefully.
+
+### Going live — Atlas + Railway + Vercel
+
+Deploy configs are included: `server/railway.json` (Nixpacks build, `/api/health` check), `client/vercel.json` (Vite SPA rewrites) and `client/.env.example`. The recommended topology keeps the browser same-origin through a Vercel `/api/*` rewrite to Railway (`COOKIE_SAMESITE=lax`); direct cross-site calls are also supported with `VITE_API_URL` + `COOKIE_SAMESITE=none` + HTTPS.
+
+Step-by-step variables, seed instructions and the post-deploy smoke checklist are in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ---
 
 ## Product ownership
 
-PulseFit is a product of **Rylen**, designed, engineered and maintained by **Team Rylen**. The public product site, application shell, admin console, API and documentation are all owned by the same team.
+PulseFit is a product of **Team Rylen** — a four-person team led by Rylen (founder & team lead) that designs, engineers, tests and supports the platform end to end. The public product site, application shell, admin console, AI Coach, API and documentation are all owned and maintained by Team Rylen.
 
-- **Owner:** Rylen — Founder & Product Owner
-- **Studio:** Team Rylen — product strategy, design, engineering and delivery
+- **Product & strategy** — roadmap, release decisions and the member experience.
+- **Engineering & AI** — React client, Express MVC API, MongoDB data, AI Coach and security.
+- **Quality & support** — automated tests, smoke verification, documentation and direct member support.
+
+The seeded admin account (`admin@pulsefit.app`) is the team's shared product account. For help, message Team Rylen on WhatsApp at **+92 317 0236726** ([wa.me/923170236726](https://wa.me/923170236726)), email support@pulsefit.app, or send a ticket from the Support page.
 
 ---
 
@@ -264,7 +298,7 @@ PulseFit is a product of **Rylen**, designed, engineered and maintained by **Tea
 
 | Document | Contents |
 |---|---|
-| [`PulseFit_Product_Dossier.docx`](PulseFit_Product_Dossier.docx) | 18-page cinematic product dossier — also as [PDF](PulseFit_Product_Dossier.pdf) |
+| [`PulseFit_Product_Dossier.docx`](PulseFit_Product_Dossier.docx) | 19-page cinematic product dossier — also as [PDF](PulseFit_Product_Dossier.pdf) |
 | [`docs/presentation/`](docs/presentation/) | Editable deck source, screenshots and build scripts |
 | [`docs/PLAN.md`](docs/PLAN.md) | Scope, requirement traceability, phases, decisions |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | MVC layers, data model, security, frontend structure |
@@ -272,11 +306,13 @@ PulseFit is a product of **Rylen**, designed, engineered and maintained by **Tea
 | [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md) | Page-by-page user guide and FAQ |
 | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) | Timed script for recording the demo video |
 | [`docs/SETUP.md`](docs/SETUP.md) | Detailed local setup, Atlas, troubleshooting |
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Live deployment checklist: Atlas + Railway + Vercel, env vars, smoke checks |
 | [`docs/TESTING.md`](docs/TESTING.md) | Test strategy, coverage and commands |
 | [`docs/PROGRESS.md`](docs/PROGRESS.md) | Delivery status |
+| [`ques.md`](ques.md) | 200+ viva / presentation Q&A prep |
 
 ---
 
 ## License
 
-© 2026 Rylen · Team Rylen. Private sample project. Use it as a reference and adapt it freely for your own learning.
+© 2026 Team Rylen. Private sample project. Use it as a reference and adapt it freely for your own learning.

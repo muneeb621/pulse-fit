@@ -139,6 +139,38 @@ export default function Dashboard() {
         }
       />
 
+      <div className="relative overflow-hidden rounded-2xl border border-brand/20 bg-[#080d0a] p-5 text-white sm:p-6">
+        <div className="absolute inset-0 bg-hero-glow" aria-hidden="true" />
+        <div className="absolute -right-16 -top-20 h-56 w-56 rounded-full bg-brand/15 blur-3xl" aria-hidden="true" />
+        <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-gradient text-[#06110b]">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">PulseFit Coach · AI</p>
+              <h2 className="mt-1 font-display text-lg font-bold tracking-tight sm:text-xl">Ask your coach about today</h2>
+              <p className="mt-1 max-w-xl text-xs leading-relaxed text-white/55 sm:text-sm">
+                {streak > 0
+                  ? `You're on a ${streak}-day streak with ${week.sessions} session${week.sessions === 1 ? '' : 's'} this week. `
+                  : `You have ${week.sessions} session${week.sessions === 1 ? '' : 's'} logged this week. `}
+                Get a short, personal answer from your live logs — training, nutrition, recovery or goals.
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/40">
+                {['Live data', '30 evidence guides', 'Groq → OpenRouter → rules'].map((item) => (
+                  <span key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <Button as={Link} to="/coach" variant="gradient" icon={Sparkles} iconRight={ArrowRight} className="shrink-0">
+            Open AI Coach
+          </Button>
+        </div>
+      </div>
+
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard
           icon={Flame}

@@ -18,11 +18,12 @@ const titles = [
   'Analytics — The signal inside the noise',
   'Community — Accountability is shared',
   'Admin — Support is a product surface',
+  'AI Coach — Reads your logs, grounded in evidence',
   'Mobile — In your pocket, on the gym floor',
   'Architecture — Built like a product',
-  'Data model — Ten collections',
+  'Data model - Eleven collections',
   'Verification — Verified, not assumed',
-  'The team — Four builders, one product',
+  'The team — One team, every discipline',
   'Demo access — Nine accounts',
   'Roadmap — Shipped today, ready for tomorrow',
   'Closing — Every rep, one workspace',
@@ -32,7 +33,7 @@ const files = fs.readdirSync(RENDER)
   .filter((f) => /^slide-\d+\.jpg$/.test(f))
   .sort();
 
-if (files.length !== 18) throw new Error('Expected 18 rendered slides, found ' + files.length);
+if (files.length !== 19) throw new Error('Expected 19 rendered slides, found ' + files.length);
 
 const sections = files.map((file, index) => ({
   properties: {
@@ -62,11 +63,11 @@ const sections = files.map((file, index) => ({
 }));
 
 const doc = new Document({
-  creator: 'Rylen · Team Rylen',
-  title: 'PulseFit — A product by Rylen',
+  creator: 'Team Rylen',
+  title: 'PulseFit — A product by Team Rylen',
   subject: 'Full-stack fitness platform: product, engineering and team',
-  description: 'A cinematic product dossier for PulseFit, a product by Rylen, built by Team Rylen with Muhammad Bilawal, Jan Muhammad, Muhammad Ismail and Mukesh.',
-  keywords: 'PulseFit, Team Rylen, Rylen, React, Express, MongoDB, fitness, product dossier',
+  description: 'A cinematic product dossier for PulseFit, a product by Team Rylen — a four-person team led by Rylen.',
+  keywords: 'PulseFit, Team Rylen, AI Coach, React, Express, MongoDB, fitness, product dossier',
   lastModifiedBy: 'Team Rylen',
   sections,
 });

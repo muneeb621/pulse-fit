@@ -19,6 +19,7 @@ function cleanReply(raw, maxChars = 1800) {
     .trim();
   text = text.replace(/^(PulseFit Coach|Coach|AI Coach)\s*:\s*/i, '');
   text = text.replace(/^#{1,6}\s+/gm, '');
+  text = text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1');
   text = text.replace(/^\s*[•●▪◦]\s*/gm, '- ').replace(/^[ \t]+/gm, '');
   text = text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
   if (text.length > maxChars) {

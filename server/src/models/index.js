@@ -11,4 +11,5 @@ module.exports = {
   Reminder: require('./Reminder'),
   Feedback: require('./Feedback'),
   Post: require('./Post'),
+  Otp: require('./Otp'),
 };

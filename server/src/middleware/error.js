@@ -45,6 +45,12 @@ function errorHandler(err, req, res, _next) {
 
   const body = { success: false, message };
   if (errors) body.errors = errors;
+  if (err.code && typeof err.code === 'string') body.code = err.code;
+  if (err.data) body.data = err.data;
+  if (err.retryAfterSec) {
+    body.retryAfterSec = err.retryAfterSec;
+    res.set('Retry-After', String(err.retryAfterSec));
+  }
   if (!config.isProd && statusCode >= 500) body.stack = err.stack;
 
   res.status(statusCode).json(body);

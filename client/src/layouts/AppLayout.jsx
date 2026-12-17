@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { LogOut, Menu, Moon, Plus, Search, ShieldCheck, Sun } from 'lucide-react';
+import { LogOut, Menu, MessageCircle, Moon, Plus, Search, ShieldCheck, Sun } from 'lucide-react';
 import Logo from '../components/Logo';
 import Avatar from '../components/ui/Avatar';
 import Drawer from '../components/ui/Drawer';
@@ -170,13 +170,22 @@ export default function AppLayout() {
         </div>
         <NavList onNavigate={() => setMoreOpen(false)} isAdmin={user?.role === 'admin'} />
         <div className="mt-6 space-y-1 border-t border-line pt-4">
+          <a
+            href="https://wa.me/923170236726"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMoreOpen(false)}
+            className="menu-item"
+          >
+            <MessageCircle className="h-4 w-4" /> WhatsApp Team Rylen · +92 317 0236726
+          </a>
           <button type="button" onClick={handleLogout} className="menu-item text-rose-400">
             <LogOut className="h-4 w-4" /> Sign out
           </button>
           <p className="pt-4 text-center text-[10px] leading-relaxed text-muted/70">
-            PulseFit · A product by Rylen
+            PulseFit · A product by Team Rylen
             <br />
-            Built by Team Rylen
+            Design, engineering &amp; support in-house
           </p>
         </div>
       </Drawer>

@@ -123,7 +123,7 @@ Every item from `docs/req.txt` mapped to a feature and where it lives.
 All member accounts use `Demo@1234`.
 
 ```
-demo@pulsefit.app     Alex Carter       member
+demo@pulsefit.app     Rylen (owner)     member
 maya@pulsefit.app     Maya Lin          member
 jordan@pulsefit.app   Jordan Blake      member
 sofia@pulsefit.app    Sofia Reyes       member
@@ -131,5 +131,5 @@ marcus@pulsefit.app   Marcus Johnson    member
 priya@pulsefit.app    Priya Nair        member
 elena@pulsefit.app    Elena Rossi       member
 daniel@pulsefit.app   Daniel Kim        member
-admin@pulsefit.app    Rylen (owner)     admin (password: Admin@1234)
+admin@pulsefit.app    Team Rylen        admin (password: Admin@1234)
 ```

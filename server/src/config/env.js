@@ -64,6 +64,36 @@ config.ai = {
   maxHistory: 8,
 };
 
+// ── Email OTP delivery (Gmail SMTP or any SMTP provider) ─────────────────
+const smtpHost = (process.env.SMTP_HOST || '').trim();
+const smtpUser = (process.env.SMTP_USER || '').trim();
+const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+const smtpPort = Number(process.env.SMTP_PORT) || 587;
+const mailFromEmail = (process.env.MAIL_FROM_EMAIL || smtpUser || 'no-reply@pulsefit.app').trim();
+
+config.mail = {
+  host: smtpHost || 'smtp-relay.brevo.com',
+  port: smtpPort,
+  secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465,
+  user: smtpUser,
+  pass: smtpPass,
+  fromName: (process.env.MAIL_FROM_NAME || 'Team Rylen').trim(),
+  fromEmail: mailFromEmail,
+  // Never touch real SMTP during automated tests.
+  configured: !isTest && Boolean(smtpHost && smtpUser && smtpPass),
+};
+
+config.otp = {
+  ttlMinutes: Number(process.env.OTP_TTL_MINUTES) || 10,
+  maxAttempts: Number(process.env.OTP_MAX_ATTEMPTS) || 5,
+  resendCooldownSec: Number(process.env.OTP_RESEND_COOLDOWN_SEC) || 60,
+  // Extra server-side secret mixed into stored OTP hashes (defaults to JWT_SECRET).
+  pepper: process.env.OTP_PEPPER || config.jwtSecret,
+  // Codes are echoed to the API response ONLY outside production when no real
+  // email transport is active (local dev without SMTP and the test suite).
+  exposeDevCode: process.env.OTP_EXPOSE_DEV_CODE ? process.env.OTP_EXPOSE_DEV_CODE === 'true' : !isProd,
+};
+
 if (isProd && !process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET must be set in production.');
 }

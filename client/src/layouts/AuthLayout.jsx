@@ -20,7 +20,7 @@ export default function AuthLayout() {
         <div className="relative">
           <Logo size="lg" />
           <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/40">
-            A product by Rylen · Team Rylen
+            A product by Team Rylen
           </p>
         </div>
 
@@ -87,7 +87,10 @@ export default function AuthLayout() {
         </div>
 
         <p className="text-center text-[11px] text-muted">
-          © {new Date().getFullYear()} PulseFit · A product by Rylen · Built by Team Rylen
+          © {new Date().getFullYear()} PulseFit · A product by Team Rylen ·{' '}
+          <a href="https://wa.me/923170236726" target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
+            WhatsApp +92 317 0236726
+          </a>
         </p>
       </main>
     </div>

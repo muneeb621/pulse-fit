@@ -4,6 +4,10 @@ export const authApi = {
   me: () => api.get('/auth/me'),
   login: (payload) => api.post('/auth/login', payload),
   register: (payload) => api.post('/auth/register', payload),
+  verifyEmail: (payload) => api.post('/auth/verify-email', payload),
+  resendOtp: (payload) => api.post('/auth/resend-otp', payload),
+  forgotPassword: (email) => api.post('/auth/forgot-password', { email }),
+  resetPassword: (payload) => api.post('/auth/reset-password', payload),
   logout: () => api.post('/auth/logout'),
   changePassword: (payload) => api.put('/auth/password', payload),
 };
@@ -61,6 +65,11 @@ export const goalApi = {
 
 export const dashboardApi = {
   get: () => api.get('/dashboard'),
+};
+
+export const aiApi = {
+  status: () => api.get('/ai/status'),
+  chat: (payload) => api.post('/ai/chat', payload, { timeout: 45000 }),
 };
 
 export const analyticsApi = {

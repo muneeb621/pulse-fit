@@ -9,11 +9,14 @@ import Splash from './components/Splash';
 import Landing from './pages/Landing';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import VerifyEmail from './pages/VerifyEmail';
+import ForgotPassword from './pages/ForgotPassword';
 import NotFound from './pages/NotFound';
 import AdminFeedback from './pages/AdminFeedback';
 import AdminDashboard from './pages/AdminDashboard';
 
 const Dashboard = lazy(() => import('./pages/Dashboard'));
+const AICoach = lazy(() => import('./pages/AICoach'));
 const Workouts = lazy(() => import('./pages/Workouts'));
 const Nutrition = lazy(() => import('./pages/Nutrition'));
 const Progress = lazy(() => import('./pages/Progress'));
@@ -73,12 +76,15 @@ export default function App() {
               <Route element={<AuthLayout />}>
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/verify-email" element={<VerifyEmail />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
               </Route>
             </Route>
 
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>
                 <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/coach" element={<AICoach />} />
                 <Route path="/workouts" element={<Workouts />} />
                 <Route path="/nutrition" element={<Nutrition />} />
                 <Route path="/progress" element={<Progress />} />

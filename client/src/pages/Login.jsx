@@ -7,6 +7,7 @@ import { apiError } from '../api';
 import Button from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { saveOtpChallenge } from '../utils/otpSession';
 
 export default function Login() {
   usePageTitle('Sign in');
@@ -34,6 +35,17 @@ export default function Login() {
       toast.success('Welcome back!');
       navigate(location.state?.from || '/dashboard', { replace: true });
     } catch (err) {
+      const payload = err.response?.data;
+      if (payload?.code === 'EMAIL_NOT_VERIFIED' && payload?.data?.requiresVerification) {
+        const challenge = {
+          ...payload.data,
+          from: location.state?.from || '',
+          notice: payload.message,
+        };
+        saveOtpChallenge(challenge);
+        navigate('/verify-email', { state: challenge });
+        return;
+      }
       const message = apiError(err, 'Unable to sign in.');
       setError(message);
       toast.error(message);
@@ -100,6 +112,12 @@ export default function Login() {
           </button>
         </div>
 
+        <div className="-mt-1 flex justify-end">
+          <Link to="/forgot-password" className="text-xs font-semibold text-brand hover:underline">
+            Forgot password?
+          </Link>
+        </div>
+
         {error && (
           <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-sm text-rose-300" role="alert">
             {error}
@@ -111,8 +129,9 @@ export default function Login() {
         </Button>
       </form>
 
-      <div className="mt-6 flex items-center gap-3 text-[11px] text-muted">
+      <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] text-muted">
         <span className="flex items-center gap-1"><Check className="h-3 w-3 text-brand" /> Secure httpOnly session</span>
+        <span className="flex items-center gap-1"><Check className="h-3 w-3 text-brand" /> Email OTP verification</span>
         <span className="flex items-center gap-1"><Check className="h-3 w-3 text-brand" /> Rate-limited sign in</span>
       </div>
 

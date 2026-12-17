@@ -7,6 +7,7 @@ import { apiError, fieldErrors } from '../api';
 import Button from '../components/ui/Button';
 import { Checkbox, Input } from '../components/ui/Input';
 import { usePageTitle } from '../hooks/usePageTitle';
+import { saveOtpChallenge } from '../utils/otpSession';
 
 function passwordScore(password) {
   let score = 0;
@@ -67,15 +68,16 @@ export default function Register() {
 
     setLoading(true);
     try {
-      await register({
+      const challenge = await register({
         name: form.name.trim(),
         username: form.username.trim().toLowerCase(),
         email: form.email.trim(),
         password: form.password,
         acceptTerms: true,
       });
-      toast.success('Account created. Let’s get moving!');
-      navigate('/dashboard', { replace: true });
+      saveOtpChallenge(challenge);
+      toast.success('Account created — enter the 6-digit code we emailed you.');
+      navigate('/verify-email', { state: challenge });
     } catch (err) {
       const message = apiError(err, 'Unable to create your account.');
       setError(message);
@@ -90,7 +92,9 @@ export default function Register() {
     <div>
       <div className="mb-8">
         <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Create your account</h1>
-        <p className="mt-2 text-sm text-muted">Two minutes now. A stronger year ahead.</p>
+        <p className="mt-2 text-sm text-muted">
+          Two minutes now. A stronger year ahead. We’ll email you a 6-digit code to verify your address.
+        </p>
       </div>
 
       <form onSubmit={onSubmit} className="space-y-4" noValidate>
@@ -99,7 +103,7 @@ export default function Register() {
             label="Full name"
             icon={UserRound}
             autoComplete="name"
-            placeholder="Alex Carter"
+            placeholder="Your name"
             value={form.name}
             onChange={update('name')}
             error={errors.name}

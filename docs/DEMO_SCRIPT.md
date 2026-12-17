@@ -1,6 +1,6 @@
 # PulseFit — Demo Video Script
 
-A ready-to-record walkthrough of the finished application. Total runtime: **3–4 minutes**.
+A ready-to-record walkthrough of the finished application. Total runtime: **4–5 minutes**.
 
 > Record at 1440×900 or 1280×720. Use the seeded demo account so every screen has data.
 
@@ -25,9 +25,9 @@ npm run dev
 
 Show the landing page.
 
-> "PulseFit is a full-stack fitness tracker — train smarter, live stronger. It is a product by Rylen, built by Team Rylen: React front end, Express MVC API, MongoDB with Atlas-primary and local fallback."
+> "PulseFit is a full-stack fitness tracker — train smarter, live stronger. It is a product by Team Rylen — a four-person team led by Rylen: React front end, Express MVC API, MongoDB with Atlas-primary and local fallback, and a personalised AI Coach."
 
-Scroll slowly through the hero and feature highlights.
+Scroll slowly through the hero, AI Coach showcase, features and the Team Rylen card with the WhatsApp contact (+92 317 0236726).
 
 ---
 
@@ -35,7 +35,7 @@ Scroll slowly through the hero and feature highlights.
 
 Click **Sign in**, enter the demo credentials, submit.
 
-> "Sessions use a JWT in an httpOnly cookie, passwords are bcrypt-hashed, and auth routes are rate-limited."
+> "Sessions use a JWT in an httpOnly cookie, passwords are bcrypt-hashed, sign-up and password resets are protected by emailed one-time codes, and auth routes are rate-limited."
 
 ---
 
@@ -49,7 +49,20 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 0:55 — Workouts (35s)
+## 0:55 — AI Coach (40s)
+
+- Click **Open AI Coach** on the dashboard banner (or **AI Coach** in the sidebar).
+- Point out the greeting, the **coaching snapshot** sidebar (targets, streak, week sessions, weight trend, top goal) and the suggested prompts.
+- Ask: "What should I train today?" — wait for the reply.
+- Show the **provider badge** (Groq), source chips and latency under the answer.
+- Ask a follow-up: "How much protein do I have left?" — point out the live numbers.
+- Click **New chat**; mention the chain **Groq → OpenRouter → rule engine** and that chats are stateless.
+
+> "Every answer is built from my own live logs plus a curated 30-guide evidence library — and if a provider is down, the built-in rule engine still answers with my real numbers."
+
+---
+
+## 1:35 — Workouts (35s)
 
 - Click **Log workout**.
 - Title: "Morning push", category **Strength**, 45 min, 320 kcal, tag `push`.
@@ -62,7 +75,7 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 1:30 — Nutrition (30s)
+## 2:10 — Nutrition (30s)
 
 - Open **Nutrition**.
 - Click **Add food** on Breakfast, pick a preset, set quantity, save.
@@ -73,7 +86,7 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 1:55 — Progress (25s)
+## 2:35 — Progress (25s)
 
 - Open **Progress** → **Log check-in**.
 - Weight 74.2 kg, body fat 17%, waist 81 cm, add a performance metric "5 km time 24:30".
@@ -81,7 +94,7 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 2:20 — Analytics (25s)
+## 3:00 — Analytics (25s)
 
 - Open **Analytics**.
 - Toggle **7 / 30 / 90** days.
@@ -90,7 +103,7 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 2:45 — Goals & reminders (20s)
+## 3:25 — Goals & reminders (20s)
 
 - **Goals** → **New goal**: "Bench 80 kg", type strength, start 60, target 80, deadline in 8 weeks.
 - Save, then show the progress ring.
@@ -98,7 +111,7 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 3:05 — Community (20s)
+## 3:45 — Community (20s)
 
 - Open **Community**.
 - Like a post, open it, add a reply.
@@ -108,14 +121,14 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 3:25 — Notifications & search (15s)
+## 4:05 — Notifications & search (15s)
 
 - Open the bell → **Notifications**. Mark one read, then **Mark all read**.
 - Use the top-bar search: type `bench`.
 
 ---
 
-## 3:40 — Reports & export (20s)
+## 4:20 — Reports & export (20s)
 
 - Open **Reports**, choose **30 days**.
 - Show the summary cards and workout table.
@@ -124,17 +137,17 @@ Hover a chart, click a goal ring, then click **Recent workouts →** to jump to 
 
 ---
 
-## 4:00 — Settings & support (15s)
+## 4:40 — Settings & support (20s)
 
 - **Settings → Preferences**: switch units to imperial, theme to light, back to dark.
 - **Privacy**: show public-profile and progress-sharing toggles.
-- **Support**: open a ticket, show the FAQ and ticket history.
+- **Support**: point out the **WhatsApp Team Rylen (+92 317 0236726)** card, open a ticket, show the FAQ and ticket history.
 
 ---
 
-## 4:15 — Outro (10s)
+## 5:00 — Outro (15s)
 
-> "PulseFit: full CRUD across training, nutrition and body data; analytics, goals, reminders, community, reports, preferences and support — all behind a validated, rate-limited REST API. Tests: 33 passing. Build: green."
+> "PulseFit by Team Rylen: full CRUD across training, nutrition and body data; analytics, goals, reminders, community, reports, support and a personalised AI Coach with a Groq → OpenRouter → rule-engine chain — all behind a validated, rate-limited REST API. Tests: 47 passing across 6 suites. Build: green."
 
 Show the README or the `npm test` output briefly, then end.
 

@@ -23,8 +23,8 @@ The first run may take a minute while `mongodb-memory-server` downloads a MongoD
 Expected result:
 
 ```
-Test Suites: 5 passed, 5 total
-Tests:       33 passed, 33 total
+Test Suites: 6 passed, 6 total
+Tests:       47 passed, 47 total
 ```
 
 ---
@@ -43,7 +43,8 @@ Key properties:
 - **No external services required.** Tests do not use your development database or the running API.
 - **Real HTTP.** Requests go through routing, middleware, validation, controllers and models — not mocked handlers.
 - **Isolated.** Every test starts with empty collections; demo seed data is never touched.
-- **Deterministic auth.** Users are created through `POST /api/auth/register`, then requests use the returned Bearer token.
+- **Deterministic auth.** Users are created through `POST /api/auth/register` and completed with `POST /api/auth/verify-email` using the test-mode `devCode`; requests then use the returned Bearer token. Tests can opt out with `registerUser({ autoVerify: false })` to exercise OTP flows directly.
+- **Isolated OTP delivery.** `NODE_ENV=test` disables real SMTP, so no email is sent; the test helper returns `devCode` for verification.
 - **Rate limits disabled.** `NODE_ENV=test` causes the rate-limit middleware to skip, so the suite can make many requests quickly.
 - **Serial execution.** The npm script uses `--runInBand` to keep database state predictable.
 
@@ -56,14 +57,14 @@ Key properties:
 - Unknown `/api/*` routes return a JSON **404** (not an auth error). This is a regression test for the catch-all insights router.
 
 ### `auth.test.js`
-- Successful registration: response shape, no password leak, JWT returned, httpOnly cookie set.
-- Duplicate email and duplicate username return **409** with the offending field.
-- Invalid registration payloads return **400** with field-level errors.
-- Login by email and by username.
-- Incorrect credentials return the same generic **401** message for unknown users and wrong passwords.
-- Protected routes reject missing and malformed tokens.
-- Password change succeeds, invalidates the old password and accepts the new one.
-- Password change with the wrong current password is rejected.
+- Two-step registration: account starts unverified, no session cookie/token is issued, OTP row stores only an HMAC hash, and email is sent/delivered through the OTP service.
+- Logging in before verification returns `403 EMAIL_NOT_VERIFIED` with a verification challenge (and can trigger a fresh code).
+- Email verification with the right 6-digit code verifies the account, consumes the code, sets the httpOnly session cookie and allows `/api/auth/me`; replaying the code returns `409 EMAIL_ALREADY_VERIFIED`.
+- Wrong codes increment attempts and are rejected; the fifth wrong attempt locks the OTP (`429 OTP_LOCKED`) even if the correct code is later supplied.
+- Resend cooldown returns `429 OTP_COOLDOWN` with `Retry-After`; after the cooldown a new code is sent, only one active code remains, and the old code stops working.
+- Forgot-password returns a generic response for unknown emails (no enumeration); reset with a valid code updates the password, signs the member in, invalidates the old password and blocks replay.
+- OTP email renderer produces Team Rylen branded HTML + text, escapes injected names, includes expiry copy and never leaks the sending mailbox address.
+- Validation, duplicate email/username, login by email or username, generic wrong-credential errors, protected routes, password change and taken usernames.
 
 ### `workouts.test.js`
 - Every workout route requires authentication.
@@ -93,6 +94,20 @@ Key properties:
 - Admin replies append to the conversation, move an `open` ticket to `in_progress`, and notify the member.
 - Status changes resolve a ticket; invalid statuses and malformed ticket ids return **400**.
 
+### `ai.test.js` (AI Coach)
+- `GET /api/ai/status` and `POST /api/ai/chat` require authentication; unauthenticated calls never touch a provider.
+- Status returns the active provider, the three-step chain metadata, knowledge stats (30 documents), a live snapshot (calories, protein, water, weight, top goal), greeting and suggested prompts — and never exposes API keys.
+- The live context builder aggregates the member's real data from MongoDB: training week/7-day/28-day totals, volume, category mix, top exercises, recent workouts, today's nutrition and water, active goals and weight trend.
+- BM25 retrieval ranks the right curated passage first (protein, hydration, CSV export) and returns nothing for gibberish queries.
+- Validation rejects empty, too-short, non-string and >1,000-character messages, non-array history and history longer than 12 entries.
+- **Groq success path:** request goes to Groq with the system prompt, retrieved passages, live member context, bounded history (system roles stripped) and the user message; provider, model, sources and latency are returned.
+- **Fallback step 1:** when Groq returns 500, OpenRouter is called next with the expected headers and first configured model, and its answer is returned.
+- **Fallback step 2:** when every provider fails (network error), the built-in rule engine answers with a short, personalised reply citing the member's protein numbers, and the attempt chain is reported.
+- **History safety:** only the last 8 valid turns are kept and injected `system` messages are ignored.
+- **Rule engine safety:** chest pain/fainting returns an urgent-care message; knee pain advises stopping and seeing a physiotherapist; product questions are answered locally.
+
+Provider HTTP calls are mocked via `global.fetch` in tests, so the suite needs no API keys or network access.
+
 ---
 
 ## 4. Test environment
@@ -103,8 +118,9 @@ Key properties:
 - Disables Morgan request logging.
 - Prevents production-only behaviour (secure cookies, SPA serving).
 - Lets `server/tests/setup.js` own the database connection.
+- Disables SMTP delivery so OTP tests never send real email; `config.mail.configured` is always false under test.
 
-The setup file also provides a fallback `JWT_SECRET` so tokens work without a local `.env`.
+The setup file also provides a fallback `JWT_SECRET` so tokens work without a local `.env`. The AI tests override the provider keys and timeouts inside `beforeEach` and restore them afterwards, so the real `server/.env` keys are never used by the suite.
 
 ---
 

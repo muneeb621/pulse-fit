@@ -42,4 +42,12 @@ const aiLimiter = rateLimit({
   message: { success: false, message: 'You are sending messages quickly. Give your coach a moment and try again shortly.' },
 });
 
-module.exports = { apiLimiter, authLimiter, writeLimiter, aiLimiter };
+/** OTP send/verify limiter - slows down code guessing and email-bombing. */
+const otpLimiter = rateLimit({
+  ...standardOptions,
+  windowMs: 10 * 60 * 1000,
+  max: 12,
+  message: { success: false, message: 'Too many verification code attempts. Please wait a few minutes and try again.' },
+});
+
+module.exports = { apiLimiter, authLimiter, writeLimiter, aiLimiter, otpLimiter };

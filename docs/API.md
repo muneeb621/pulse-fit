@@ -10,19 +10,28 @@ Base URL: `/api` · All responses are JSON.
 ```json
 { "success": false, "message": "Human readable message", "errors": [{ "field": "email", "message": "..." }] }
 ```
+Operational auth/OTP errors may also include `code` (e.g. `EMAIL_NOT_VERIFIED`, `OTP_INVALID`, `OTP_EXPIRED`, `OTP_LOCKED`, `OTP_COOLDOWN`, `EMAIL_ALREADY_VERIFIED`), `retryAfterSec` (also sent as `Retry-After`), and a structured `data` payload.
 
-Auth is via the `token` **httpOnly cookie** set by login/register. `Authorization: Bearer <token>` is also accepted.
+Auth is via the `token` **httpOnly cookie** set by login, email verification or password reset. `Authorization: Bearer <token>` is also accepted. Accounts are created unverified and must confirm a 6-digit email OTP before a session is issued.
+
+> OTP responses never include the code in production. Outside production, when SMTP is not configured, `data.devCode` is returned for local testing.
 
 ---
 
 ## Auth
 | Method | Path | Body | Notes |
 |---|---|---|---|
-| POST | `/auth/register` | `name, username, email, password, acceptTerms` | sets cookie, returns user + token |
-| POST | `/auth/login` | `identifier` (email or username), `password` | sets cookie |
-| POST | `/auth/logout` | — | clears cookie |
-| GET | `/auth/me` | — | current user |
-| PUT | `/auth/password` | `currentPassword, newPassword` | requires auth |
+| POST | `/auth/register` | `name, username, email, password, acceptTerms` | Creates an unverified account, emails a `verify_email` OTP. Returns `201` challenge (`requiresVerification`, `email`, `maskedEmail`, `cooldownSec`, `expiresInSec`) — no session. |
+| POST | `/auth/verify-email` | `email, code` | Verifies the 6-digit code, marks the account verified, sets cookie and returns `user` + `token`. Errors: `OTP_INVALID` / `OTP_EXPIRED` / `OTP_LOCKED`, or `409 EMAIL_ALREADY_VERIFIED`. |
+| POST | `/auth/resend-otp` | `email`, optional `purpose` (`verify_email` default, or `reset_password`) | Sends a fresh code if the account still needs it; enforces the 60s cooldown (`429 OTP_COOLDOWN` + `retryAfterSec` / `Retry-After`). Generic response for unknown or already-verified accounts. |
+| POST | `/auth/login` | `identifier` (email or username), `password` | Sets cookie on success. Unverified accounts return `403` with `code: "EMAIL_NOT_VERIFIED"` and `data: { requiresVerification, emailSent, retryAfterSec, maskedEmail, … }`; a fresh code is attempted within cooldown. |
+| POST | `/auth/forgot-password` | `email` | Sends a `reset_password` OTP. Always returns the same generic message for unknown emails (no account enumeration). |
+| POST | `/auth/reset-password` | `email, code, newPassword` | Verifies the reset OTP, updates the password, marks the email verified, invalidates leftover codes, sets cookie and returns `user` + `token`. |
+| POST | `/auth/logout` | — | Clears cookie. |
+| GET | `/auth/me` | — | Current user. |
+| PUT | `/auth/password` | `currentPassword, newPassword` | Requires auth. |
+
+OTP policy: 6 digits from a CSPRNG, HMAC-SHA256 hash at rest, 10-minute expiry (TTL index), single active code per email + purpose, single use, 5 wrong-attempt limit, 60-second resend cooldown, rate-limited endpoints, and no plaintext code or SMTP address in responses/logs.
 
 ## Users
 | Method | Path | Notes |
@@ -81,6 +90,38 @@ Exercise shape: `{ name, muscleGroup, sets, reps, weight, distanceKm, durationMi
 | GET | `/analytics/nutrition?range=30` | daily calories/macros, averages, macro split, meal distribution |
 | GET | `/analytics/progress?range=90` | weight + measurements series, performance metrics |
 | GET | `/search?q=&type=all\|workouts\|nutrition\|users` | global search |
+
+## AI Coach
+All routes require authentication. Chats are **stateless** — nothing is written to MongoDB.
+
+| Method | Path | Body / Query | Notes |
+|---|---|---|---|
+| GET | `/ai/status` | - | Coach identity, team, provider chain (`groq`, `openrouter`, `rules`, `configured` flags, no keys), knowledge stats (`documents: 30`), `greeting`, `suggestedPrompts[]`, live coaching `snapshot` (calories, protein, water, streak, week sessions, weight trend, top goal, recent workout), `limits` |
+| POST | `/ai/chat` | `{ "message": "How do I hit my remaining protein today?", "history": [{ "role": "user"\|"assistant", "content": "..." }] }` | `message` 2–1,000 chars; `history` optional array of ≤ 12 turns (server keeps the last 8 and drops `system` roles). Rate-limited to 20 req/min per IP. |
+
+**Chat response `data`**
+
+```json
+{
+  "reply": "You've logged 78 g of your 160 g protein target, leaving 82 g. …",
+  "provider": "groq",
+  "providerLabel": "Groq",
+  "model": "openai/gpt-oss-120b",
+  "latencyMs": 1180,
+  "sources": [{ "id": "protein-guide", "title": "Protein: how much, when and from where", "category": "nutrition", "score": 9.6 }],
+  "historyUsed": 0,
+  "attempts": [{ "provider": "groq", "ok": true }],
+  "contextDate": "2026-12-15"
+}
+```
+
+**How a reply is produced**
+1. The server builds a compact context from the signed-in member's live data (targets, streak, week/7-day/28-day training, recent workouts, top lifts, today's nutrition and water, 7-day averages, weight trend, active goals).
+2. It retrieves the top three curated knowledge passages with a BM25 index over 30 hand-written guides (product, training, nutrition, recovery, safety, mindset).
+3. It calls **Groq** first (`GROQ_API_KEY`), then **OpenRouter** (`OPENROUTER_API_KEY`, trying each configured model in order), with strict system instructions for short, precise, safe answers.
+4. If every provider fails, it answers with the **built-in rule engine** (`provider: "rules"`, `model: "pulsefit-rules-v1"`). Emergency symptoms, medical conditions and injuries are handled with safety-first replies; general guidance is not medical advice.
+
+Errors: `400` validation, `401` unauthenticated, `429` rate limited. Provider outages never return `500` — the response falls through the chain.
 
 ## Notifications
 `GET /notifications?unread=true`, `PATCH /notifications/:id/read`, `PATCH /notifications/read-all`, `DELETE /notifications/:id`

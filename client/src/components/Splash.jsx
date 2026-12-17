@@ -25,7 +25,7 @@ export default function Splash() {
           Pulse<span className="text-gradient">Fit</span>
         </p>
         <p className="mt-1 text-xs text-muted">Syncing your training…</p>
-        <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/70">A product by Rylen</p>
+        <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted/70">A product by Team Rylen</p>
       </div>
     </div>
   );

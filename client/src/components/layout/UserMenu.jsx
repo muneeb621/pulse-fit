@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogOut, Settings, ShieldCheck, User, LifeBuoy, ChevronDown } from 'lucide-react';
+import { LogOut, Settings, ShieldCheck, User, LifeBuoy, ChevronDown, MessageCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import Avatar from '../ui/Avatar';
 
@@ -57,12 +57,21 @@ export default function UserMenu() {
               <Link to="/support" onClick={() => setOpen(false)} className="menu-item">
                 <LifeBuoy className="h-4 w-4" /> Get support
               </Link>
+              <a
+                href="https://wa.me/923170236726"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="menu-item"
+              >
+                <MessageCircle className="h-4 w-4" /> WhatsApp Team Rylen
+              </a>
               <button type="button" onClick={handleLogout} className="menu-item text-rose-400 hover:text-rose-300">
                 <LogOut className="h-4 w-4" /> Sign out
               </button>
             </div>
             <div className="border-t border-line px-3 py-2 text-center text-[10px] text-muted/70">
-              PulseFit · A product by Rylen
+              PulseFit · A product by Team Rylen
             </div>
           </div>
         </>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   BadgeCheck,
   CheckCircle2,
@@ -7,6 +8,7 @@ import {
   LifeBuoy,
   Loader2,
   Mail,
+  MessageCircle,
   MessageSquare,
   Send,
   ShieldCheck,
@@ -58,6 +60,14 @@ const FAQS = [
   {
     q: 'How do I export or delete my data?',
     a: 'Settings → Data & account lets you download a full JSON export or permanently delete your account. CSV and PDF reports are available on the Reports page.',
+  },
+  {
+    q: 'How does the AI Coach work?',
+    a: 'Open AI Coach from the sidebar. It answers using your live targets, streak, recent workouts, 7-day nutrition and hydration, weight trend and active goals, plus relevant passages from a curated evidence library. Requests try Groq first, then OpenRouter, then the built-in rule engine. It offers general guidance, not medical advice.',
+  },
+  {
+    q: 'How do I contact Team Rylen?',
+    a: 'Message the team on WhatsApp at +92 317 0236726, email support@pulsefit.app, or send a ticket using the form on this page. Tickets and replies appear under “Your tickets”.',
   },
 ];
 
@@ -131,21 +141,70 @@ export default function Support() {
         PulseFit support is operated in-house by Team Rylen.
       </p>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
-          { icon: Mail, title: 'Email us', body: 'support@pulsefit.app', hint: 'Team Rylen replies within one business day', color: '#c8f751' },
-          { icon: MessageSquare, title: 'Community', body: 'Ask the community', hint: 'Often the fastest answer', color: '#3de1b0', to: '/community' },
-          { icon: ShieldCheck, title: 'Privacy first', body: 'Your data is yours', hint: 'Export or delete any time', color: '#a78bfa', to: '/settings' },
-        ].map((item) => (
-          <div key={item.title} className="card card-pad">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: `${item.color}18`, color: item.color }}>
-              <item.icon className="h-5 w-5" />
-            </span>
-            <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">{item.title}</p>
-            <p className="mt-1 font-display text-sm font-semibold text-ink">{item.body}</p>
-            <p className="mt-0.5 text-[11px] text-muted">{item.hint}</p>
-          </div>
-        ))}
+          {
+            icon: MessageCircle,
+            title: 'WhatsApp',
+            body: '+92 317 0236726',
+            hint: 'Fastest way to reach Team Rylen',
+            color: '#4ade80',
+            href: 'https://wa.me/923170236726',
+            external: true,
+          },
+          {
+            icon: Mail,
+            title: 'Email us',
+            body: 'support@pulsefit.app',
+            hint: 'Team Rylen replies within one business day',
+            color: '#c8f751',
+            href: 'mailto:support@pulsefit.app',
+          },
+          {
+            icon: MessageSquare,
+            title: 'AI Coach & community',
+            body: 'Ask the AI Coach or community',
+            hint: 'Instant answers from your live data',
+            color: '#3de1b0',
+            to: '/coach',
+          },
+          {
+            icon: ShieldCheck,
+            title: 'Privacy first',
+            body: 'Your data is yours',
+            hint: 'Export or delete any time',
+            color: '#a78bfa',
+            to: '/settings',
+          },
+        ].map((item) => {
+          const inner = (
+            <>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl" style={{ backgroundColor: `${item.color}18`, color: item.color }}>
+                <item.icon className="h-5 w-5" />
+              </span>
+              <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">{item.title}</p>
+              <p className="mt-1 font-display text-sm font-semibold text-ink">{item.body}</p>
+              <p className="mt-0.5 text-[11px] text-muted">{item.hint}</p>
+            </>
+          );
+          if (item.href) {
+            return (
+              <a
+                key={item.title}
+                href={item.href}
+                className="card card-pad card-hover block"
+                {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {inner}
+              </a>
+            );
+          }
+          return (
+            <Link key={item.title} to={item.to} className="card card-pad card-hover block">
+              {inner}
+            </Link>
+          );
+        })}
       </div>
 
       <div className="grid gap-5 xl:grid-cols-[1.15fr_1fr]">

@@ -1,13 +1,14 @@
 'use strict';
 
 /**
- * PulseFit demo seed — a clean, professional dataset.
+ * PulseFit demo seed - a clean, professional dataset.
  *
  * Usage: npm run seed
  *
- * Primary demo: demo@pulsefit.app / Demo@1234
- * Admin:        admin@pulsefit.app / Admin@1234
+ * Primary demo: demo@pulsefit.app / Demo@1234   (display name: Rylen)
+ * Admin:        admin@pulsefit.app / Admin@1234 (Team Rylen shared account)
  * All member demo accounts share the password Demo@1234.
+ * Every seeded account is pre-verified.
  *
  * WARNING: this script clears every application collection before seeding.
  */
@@ -15,6 +16,7 @@
 const { connectDB, disconnectDB } = require('../config/db');
 const logger = require('../config/logger');
 const {
+  Otp,
   User,
   Workout,
   NutritionEntry,
@@ -51,11 +53,11 @@ const MEMBER_PASSWORD = 'Demo@1234';
 const PEOPLE = [
   {
     key: 'demo',
-    name: 'Alex Carter',
+    name: 'Rylen',
     username: 'demo',
     email: 'demo@pulsefit.app',
     avatar: img('photo-1500648767791-00dcc994a43e'),
-    bio: 'Product designer, hybrid athlete. Chasing a 100 kg bench and a sub-25 5K without sacrificing either.',
+    bio: 'Hybrid athlete chasing a 100 kg bench and a sub-25 5K — logging every session, meal and check-in so the next block is sharper than the last.',
     dateOfBirth: '1996-04-18',
     gender: 'male',
     heightCm: 180,
@@ -190,12 +192,12 @@ const PEOPLE = [
 
 const ADMIN = {
   key: 'admin',
-  name: 'Rylen',
-  username: 'rylen',
+  name: 'Team Rylen',
+  username: 'teamrylen',
   email: 'admin@pulsefit.app',
   password: 'Admin@1234',
-  avatar: img('photo-1560250097-0b93528c311a'),
-  bio: 'Founder & Product Owner at Team Rylen. Product updates, community care and the occasional training tip.',
+  avatar: img('photo-1522071820081-009f0129c71c'),
+  bio: 'Shared team account for Team Rylen — product updates, community care, support replies and the occasional training tip.',
   role: 'admin',
   joinedDaysAgo: 500,
   lastLoginDaysAgo: 0,
@@ -889,7 +891,7 @@ const TICKETS = [
     message: 'Would love an automatic sync so my runs and steps appear in PulseFit without double logging. Any plans for this?',
     status: 'in_progress',
     replies: [
-      { daysAgo: 2, message: 'Thanks Alex — this is on the roadmap. For now, CSV export/import is the workaround. We will update you when the integration ships.' },
+      { daysAgo: 2, message: 'Thanks Rylen — this is on the roadmap. For now, CSV export/import is the workaround. We will update you when the integration ships.' },
     ],
   },
   {
@@ -1081,6 +1083,7 @@ async function seedDatabase() {
     Reminder.deleteMany({}),
     Feedback.deleteMany({}),
     Post.deleteMany({}),
+    Otp.deleteMany({}),
     User.deleteMany({}),
   ]);
 
@@ -1093,6 +1096,7 @@ async function seedDatabase() {
       username: person.username,
       email: person.email,
       password: MEMBER_PASSWORD,
+      isVerified: true,
       avatar: person.avatar,
       bio: person.bio,
       dateOfBirth: new Date(person.dateOfBirth),
@@ -1119,6 +1123,7 @@ async function seedDatabase() {
     email: ADMIN.email,
     password: ADMIN.password,
     role: ADMIN.role,
+    isVerified: true,
     avatar: ADMIN.avatar,
     bio: ADMIN.bio,
     theme: 'dark',
@@ -1234,7 +1239,7 @@ async function seedDatabase() {
     { user: 'jordan', type: 'like', title: 'New like', message: 'Marcus Johnson liked your PPL progress post.', link: `/community/${postIds.ppl}`, read: false, hoursAgo: 4 },
     { user: 'sofia', type: 'reply', title: 'New reply', message: 'Priya Nair replied to your trail running post.', link: `/community/${postIds.trail}`, read: false, hoursAgo: 6 },
     { user: 'marcus', type: 'follower', title: 'New follower', message: 'Daniel Kim started following you.', link: `/u/${users.daniel._id}`, read: true, hoursAgo: 22 },
-    { user: 'priya', type: 'reply', title: 'New reply', message: 'Alex Carter replied to “The easy-run trap”.', link: `/community/${postIds['easy-pace']}`, read: false, hoursAgo: 8 },
+    { user: 'priya', type: 'reply', title: 'New reply', message: 'Rylen replied to “The easy-run trap”.', link: `/community/${postIds['easy-pace']}`, read: false, hoursAgo: 8 },
     { user: 'elena', type: 'like', title: 'New like', message: 'Maya Lin liked your mobility drills post.', link: `/community/${postIds.hips}`, read: true, hoursAgo: 28 },
     { user: 'daniel', type: 'like', title: 'New like', message: 'Jordan Blake liked your calisthenics update.', link: `/community/${postIds.calisthenics}`, read: false, hoursAgo: 12 },
     { user: 'admin', type: 'system', title: 'Support queue summary', message: '2 open · 2 in progress · 2 resolved this week.', link: '/admin/feedback', read: false, hoursAgo: 6 },
@@ -1278,8 +1283,8 @@ async function seedDatabase() {
 
   logger.info('──────────────────────────────────────────────');
   logger.info('✅ Professional demo data ready');
-  logger.info(`   Primary demo:  demo@pulsefit.app / ${MEMBER_PASSWORD}`);
-  logger.info(`   Admin:         admin@pulsefit.app / Admin@1234`);
+  logger.info(`   Primary demo:  demo@pulsefit.app / ${MEMBER_PASSWORD}  (display name: Rylen)`);
+  logger.info(`   Admin:         admin@pulsefit.app / Admin@1234 (Team Rylen shared account)`);
   logger.info('   Member logins: maya@, jordan@, sofia@, marcus@, priya@, elena@, daniel@pulsefit.app');
   logger.info('   Password for every member account: Demo@1234');
   logger.info(`   Members: ${Object.keys(users).length} · Workouts: ${workoutDocs.length} · Meals: ${nutritionDocs.length}`);

@@ -13,7 +13,9 @@ import {
   HeartPulse,
   Leaf,
   LineChart,
+  MessageCircle,
   Salad,
+  Send,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -94,6 +96,15 @@ const TESTIMONIALS = [
 ];
 
 const BARS = [38, 62, 48, 82, 55, 94, 70];
+
+const TEAM_PILLARS = [
+  { icon: Target, title: 'Product & strategy', text: 'Roadmap, release decisions and the member experience.' },
+  { icon: Zap, title: 'Engineering & AI', text: 'React client, Express API, MongoDB data and the AI Coach.' },
+  { icon: ShieldCheck, title: 'Quality & support', text: 'Test suites, release checks and direct member support.' },
+];
+
+const WHATSAPP_URL = 'https://wa.me/923170236726';
+const WHATSAPP_DISPLAY = '+92 317 0236726';
 
 function HeroMockup() {
   return (
@@ -222,9 +233,10 @@ export default function Landing() {
           <Logo />
           <span className="hidden h-5 w-px bg-line sm:block" aria-hidden="true" />
           <span className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-muted sm:block">
-            by Rylen
+            by Team Rylen
           </span>
           <nav className="hidden items-center gap-6 text-sm font-medium text-muted md:flex" aria-label="Marketing">
+            <a href="#coach" className="transition hover:text-ink">AI Coach</a>
             <a href="#features" className="transition hover:text-ink">Features</a>
             <a href="#how" className="transition hover:text-ink">How it works</a>
             <a href="#community" className="transition hover:text-ink">Community</a>
@@ -278,8 +290,8 @@ export default function Landing() {
               transition={{ delay: 0.12 }}
               className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg"
             >
-              PulseFit brings your workouts, nutrition, progress and community into one beautifully simple place — so you
-              spend less time logging and more time improving.
+              PulseFit brings your workouts, nutrition, progress, community and an AI Coach into one beautifully simple
+              place — so you spend less time logging and more time improving.
             </motion.p>
 
             <motion.p
@@ -289,9 +301,9 @@ export default function Landing() {
               className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted"
             >
               <BadgeCheck className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              A product by <span className="text-ink">Rylen</span>
+              A product by <span className="text-ink">Team Rylen</span>
               <span className="hidden text-line sm:inline" aria-hidden="true">·</span>
-              <span>Built by <span className="text-ink">Team Rylen</span></span>
+              <span>Design, engineering &amp; support in-house</span>
             </motion.p>
 
             <motion.div
@@ -320,13 +332,10 @@ export default function Landing() {
                 ))}
               </div>
               <div>
-                <div className="flex items-center gap-0.5 text-brand">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                  <span className="ml-1.5 text-xs font-semibold text-ink">4.9/5</span>
+                <div className="flex items-center gap-1.5 text-xs font-semibold text-ink">
+                  <BadgeCheck className="h-3.5 w-3.5 text-brand" /> Built for real routines
                 </div>
-                <p className="text-[11px] text-muted">Loved by 12,000+ athletes and everyday movers</p>
+                <p className="mt-0.5 text-[11px] text-muted">Training, nutrition, progress and community in one place</p>
               </div>
               <div className="hidden items-center gap-2 text-xs text-muted sm:flex">
                 <ShieldCheck className="h-4 w-4 text-aqua" /> Private by default
@@ -342,10 +351,10 @@ export default function Landing() {
       <section className="border-y border-line bg-surface/40">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-line px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
-            ['12.4k+', 'Workouts logged'],
-            ['98%', 'Keep their streak'],
-            ['6', 'Tabs replaced'],
-            ['1–2s', 'Typical response'],
+            ['6', 'Surfaces unified'],
+            ['30', 'Curated guides'],
+            ['47', 'Integration tests'],
+            ['3-tier', 'AI provider chain'],
           ].map(([value, label]) => (
             <div key={label} className="px-4 py-6 text-center lg:px-8">
               <p className="font-display text-2xl font-bold text-ink sm:text-3xl">{value}</p>
@@ -388,6 +397,120 @@ export default function Landing() {
               <p className="mt-2 text-sm leading-relaxed text-muted">{feature.body}</p>
             </motion.div>
           ))}
+        </div>
+      </section>
+
+      {/* AI Coach */}
+      <section id="coach" className="px-4 py-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-brand/20 bg-[#080d0a] p-6 text-white sm:p-10 lg:p-14">
+          <div className="absolute inset-0 bg-hero-glow" aria-hidden="true" />
+          <div className="absolute inset-0 grid-bg opacity-50" aria-hidden="true" />
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/15 blur-3xl" aria-hidden="true" />
+          <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-aqua/10 blur-3xl" aria-hidden="true" />
+
+          <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> PulseFit Coach · AI
+              </p>
+              <h2 className="mt-5 max-w-xl font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.7rem] lg:leading-[1.08]">
+                A coach that already knows
+                <br />
+                <span className="text-gradient">your training week.</span>
+              </h2>
+              <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/60 sm:text-base">
+                Ask in plain language and get a short, precise answer built from your live PulseFit data — targets,
+                streak, recent sessions, nutrition, hydration, weight trend and active goals — grounded in a curated
+                evidence library.
+              </p>
+
+              <ul className="mt-7 space-y-3 text-sm text-white/70">
+                {[
+                  ['Reads your live logs', 'Personalised with today’s numbers, not generic templates.'],
+                  ['Grounded in curated evidence', 'Retrieves the most relevant guides before answering.'],
+                  ['Always available', 'Groq first, OpenRouter second, built-in rule engine as the final fallback.'],
+                ].map(([title, body]) => (
+                  <li key={title} className="flex items-start gap-3">
+                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand">
+                      <Check className="h-3 w-3" />
+                    </span>
+                    <span>
+                      <span className="font-semibold text-white">{title}.</span> <span className="text-white/55">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button as={Link} to={user ? '/coach' : '/register'} size="lg" variant="gradient" icon={Sparkles} iconRight={ArrowRight}>
+                  {user ? 'Open AI Coach' : 'Try the AI Coach'}
+                </Button>
+                <span className="text-[11px] font-medium text-white/40">Included on every account · not medical advice</span>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white/45">
+                {['1 · Groq', '2 · OpenRouter', '3 · Rule engine'].map((item, index) => (
+                  <span key={item} className="inline-flex items-center gap-2">
+                    {index > 0 && <ChevronRight className="h-3 w-3 text-white/25" aria-hidden="true" />}
+                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1">{item}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5 }}
+              className="relative rounded-3xl border border-white/10 bg-white/[0.04] p-3 backdrop-blur-xl sm:p-4"
+            >
+              <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-[#06110b]">
+                  <Sparkles className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-white">PulseFit Coach</p>
+                  <p className="text-[10px] text-white/45">Live context · 30 evidence guides</p>
+                </div>
+                <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/10 px-2.5 py-1 text-[10px] font-semibold text-brand">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Online
+                </span>
+              </div>
+
+              <div className="mt-3 space-y-3 rounded-2xl border border-white/10 bg-[#060a08]/80 p-4">
+                <div className="flex justify-end">
+                  <p className="max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[#0a0f0b]">
+                    What should I train today?
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand/15 text-brand">
+                    <Sparkles className="h-3.5 w-3.5" />
+                  </span>
+                  <div className="max-w-[88%] rounded-2xl rounded-bl-md border border-white/10 bg-white/[0.05] px-3.5 py-2.5">
+                    <p className="text-xs leading-relaxed text-white/80">
+                      With 3 sessions already logged this week and 160 g protein on your plan, keep today to a 35–40
+                      minute upper-body strength session: bench press, rows and overhead press, 3 sets each at 1–2 reps in
+                      reserve.
+                    </p>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[9px] font-semibold uppercase tracking-wide text-white/40">
+                      <span className="rounded-full bg-brand/15 px-2 py-0.5 text-brand">Groq</span>
+                      <span className="rounded-full border border-white/10 px-2 py-0.5">Strength training basics</span>
+                      <span className="rounded-full border border-white/10 px-2 py-0.5">~1.2s</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-3 flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-xs text-white/40">
+                <span className="flex-1 truncate">Ask about a lift, meal, recovery or your week…</span>
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-[#06110b]">
+                  <Send className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -571,6 +694,8 @@ export default function Landing() {
             ['How are calorie targets calculated?', 'We use the Mifflin-St Jeor equation with your activity level and goal, then adjust for muscle gain or fat loss. You can see the targets on your dashboard and nutrition page.'],
             ['Can I export my data?', 'Yes — download CSV reports for workouts, nutrition and progress, generate a branded PDF, or export your entire account as JSON from Settings.'],
             ['Is my data private?', 'By default your profile is visible to the community, but progress sharing is off until you enable it. You can go fully private or delete your account and data at any time.'],
+            ['How does the AI Coach work?', 'It reads your live PulseFit context — targets, streak, recent workouts, nutrition, hydration, weight trend and goals — plus relevant passages from a curated evidence library. Requests try Groq first, then OpenRouter, then a built-in rule engine, so answers keep coming even if a provider is down. It gives general fitness guidance, not medical advice.'],
+            ['How do I reach Team Rylen?', 'Message us on WhatsApp at +92 317 0236726, email support@pulsefit.app, or send a ticket from the Support page once you are signed in.'],
           ].map(([question, answer]) => (
             <details key={question} className="group card px-5 py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink">
@@ -593,52 +718,83 @@ export default function Landing() {
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">The team behind PulseFit</p>
               <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                A product by Rylen.
+                A product by Team Rylen.
                 <br />
-                <span className="text-gradient">Built by Team Rylen.</span>
+                <span className="text-gradient">Built end to end in-house.</span>
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
-                PulseFit is designed, engineered and maintained end to end by Rylen and Team Rylen. One team owns the
-                product, the platform and the support desk — so every release ships with the same standard.
+                PulseFit is designed, engineered and maintained end to end by Team Rylen — a four-person team led by
+                Rylen (founder &amp; team lead) that owns the product, the platform, the AI Coach and the support desk.
+                One standard, every release.
               </p>
 
               <div className="mt-6 flex flex-wrap gap-2">
-                {['Product strategy', 'Full-stack engineering', 'Product design', 'Quality & delivery'].map((item) => (
+                {['Product strategy', 'Full-stack engineering', 'AI & data', 'Product design', 'Quality & delivery'].map((item) => (
                   <span key={item} className="rounded-full border border-line bg-elevated px-3 py-1.5 text-[11px] font-medium text-muted">
                     {item}
                   </span>
                 ))}
               </div>
 
-              <Button as={Link} to="/support" variant="secondary" size="sm" className="mt-7" iconRight={ArrowRight}>
-                Talk to the team
-              </Button>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Button as={Link} to="/support" variant="secondary" size="sm" iconRight={ArrowRight}>
+                  Talk to the team
+                </Button>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-brand/30 bg-brand/10 px-3.5 py-2 text-xs font-semibold text-brand transition hover:bg-brand/15"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  WhatsApp {WHATSAPP_DISPLAY}
+                </a>
+              </div>
             </div>
 
             <div className="rounded-3xl border border-line bg-elevated p-5 shadow-lift">
               <div className="flex items-center gap-4">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-gradient font-display text-xl font-bold text-black">
-                  R
+                  TR
                 </span>
                 <div>
-                  <p className="font-display text-lg font-bold text-ink">Rylen</p>
-                  <p className="text-xs text-muted">Founder &amp; Product Owner</p>
+                  <p className="font-display text-lg font-bold text-ink">Team Rylen</p>
+                  <p className="text-xs text-muted">Four-person team · led by Rylen</p>
                 </div>
+                <span className="badge ml-auto bg-brand/10 text-brand">In-house</span>
               </div>
 
-              <div className="mt-5 border-t border-line pt-4">
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm font-semibold text-ink">Team Rylen</p>
-                  <span className="badge bg-brand/10 text-brand">Product studio</span>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-muted">
-                  Design, engineering and product operations. Independent, in-house, and accountable for every release.
+              <ul className="mt-5 space-y-3 border-t border-line pt-4">
+                {TEAM_PILLARS.map((pillar) => (
+                  <li key={pillar.title} className="flex items-start gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-brand/20 bg-brand/10 text-brand">
+                      <pillar.icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink">{pillar.title}</p>
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{pillar.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 flex flex-col gap-2 border-t border-line pt-4">
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 rounded-xl border border-line bg-surface px-3 py-2.5 text-xs font-semibold text-ink transition hover:border-brand/40"
+                >
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#25d366]/15 text-[#4ade80]">
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  WhatsApp Team Rylen
+                  <span className="ml-auto font-medium text-muted">{WHATSAPP_DISPLAY}</span>
+                </a>
+                <p className="flex items-center gap-2 text-[11px] text-muted">
+                  <BadgeCheck className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  Owned and maintained by Team Rylen · led by Rylen
                 </p>
-              </div>
-
-              <div className="mt-4 flex items-center gap-2 text-[11px] text-muted">
-                <BadgeCheck className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-                Owned and maintained by Rylen
               </div>
             </div>
           </div>
@@ -688,17 +844,26 @@ export default function Landing() {
             </p>
             <div className="mt-5 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-elevated px-3 py-1.5">
               <BadgeCheck className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-              <span className="text-[11px] font-semibold text-ink">A product by Rylen</span>
+              <span className="text-[11px] font-semibold text-ink">A product by Team Rylen</span>
               <span className="h-3 w-px bg-line" aria-hidden="true" />
-              <span className="text-[10px] text-muted">Built by Team Rylen</span>
+              <span className="text-[10px] text-muted">Design · Engineering · Support</span>
             </div>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 flex w-fit items-center gap-2 rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-ink transition hover:border-brand/40"
+            >
+              <MessageCircle className="h-3.5 w-3.5 text-[#4ade80]" aria-hidden="true" />
+              WhatsApp {WHATSAPP_DISPLAY}
+            </a>
             <p className="mt-4 text-[11px] text-muted">
               © {new Date().getFullYear()} PulseFit. All rights reserved.
             </p>
           </div>
           {[
-            ['Product', [['Features', '#features'], ['Analytics', '#features'], ['Community', '#community'], ['Reports', '#features']]],
-            ['Company', [['About', '#team'], ['Team Rylen', '#team'], ['Contact', '/support'], ['Privacy', '/settings']]],
+            ['Product', [['AI Coach', '#coach'], ['Features', '#features'], ['Community', '#community'], ['Reports', '#features']]],
+            ['Company', [['About', '#team'], ['Team Rylen', '#team'], ['WhatsApp', WHATSAPP_URL], ['Contact', '/support'], ['Privacy', '/settings']]],
             ['Resources', [['How it works', '#how'], ['FAQ', '#faq'], ['Sign in', '/login'], ['Create account', '/register']]],
           ].map(([title, links]) => (
             <div key={title}>
@@ -709,7 +874,13 @@ export default function Landing() {
                     {href.startsWith('/') ? (
                       <Link to={href} className="text-sm text-muted transition hover:text-ink">{label}</Link>
                     ) : (
-                      <a href={href} className="text-sm text-muted transition hover:text-ink">{label}</a>
+                      <a
+                        href={href}
+                        className="text-sm text-muted transition hover:text-ink"
+                        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      >
+                        {label}
+                      </a>
                     )}
                   </li>
                 ))}

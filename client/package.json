@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "PulseFit web app — React (JavaScript). A product by Rylen, built by Team Rylen.",
-  "author": "Rylen · Team Rylen",
+  "description": "PulseFit web app — React (JavaScript). A product by Team Rylen.",
+  "author": "Team Rylen",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

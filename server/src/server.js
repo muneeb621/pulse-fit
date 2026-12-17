@@ -10,6 +10,12 @@ let server;
 async function start() {
   await connectDB();
 
+  if (config.isProd && !config.mail.configured) {
+    logger.warn(
+      'SMTP is not configured — verification and password-reset OTP emails cannot be delivered. Set SMTP_HOST, SMTP_USER and SMTP_PASS.'
+    );
+  }
+
   // ── Reminder scheduler ────────────────────────────────────────
   const { start: startReminders } = require('./services/reminderScheduler');
   startReminders();

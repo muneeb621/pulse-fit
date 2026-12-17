@@ -33,6 +33,18 @@ export function AuthProvider({ children }) {
 
   const register = useCallback(async (payload) => {
     const { data } = await authApi.register(payload);
+    // Registration returns a verification challenge, not a session.
+    return data.data;
+  }, []);
+
+  const verifyEmail = useCallback(async (email, code) => {
+    const { data } = await authApi.verifyEmail({ email, code });
+    setUser(data.data.user);
+    return data.data.user;
+  }, []);
+
+  const resetPassword = useCallback(async (payload) => {
+    const { data } = await authApi.resetPassword(payload);
     setUser(data.data.user);
     return data.data.user;
   }, []);
@@ -51,8 +63,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ user, loading, login, register, logout, refresh, updateUser, setUser }),
-    [user, loading, login, register, logout, refresh, updateUser]
+    () => ({ user, loading, login, register, verifyEmail, resetPassword, logout, refresh, updateUser, setUser }),
+    [user, loading, login, register, verifyEmail, resetPassword, logout, refresh, updateUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

@@ -618,7 +618,7 @@ export default function Settings() {
       </Modal>
 
       <p className="pb-2 text-center text-[11px] text-muted">
-        PulseFit v1.0 · A product by Rylen · Built by Team Rylen
+        PulseFit v1.0 · A product by Team Rylen
       </p>
     </div>
   );
