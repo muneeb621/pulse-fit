@@ -123,7 +123,7 @@ export default function ReminderEditor({ open, reminder, onClose, onSaved }) {
           required
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select label="Type" value={form.type} onChange={setField('type')} options={TYPE_OPTIONS} />
           <Input label="Time" type="time" value={form.time} onChange={setField('time')} error={errors.time} required />
         </div>

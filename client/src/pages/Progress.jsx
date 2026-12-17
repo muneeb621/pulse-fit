@@ -147,7 +147,7 @@ export default function Progress() {
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => <StatCardSkeleton key={index} />)}
           </div>
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="lg:col-span-2"><CardSkeleton rows={4} /></div>
             <CardSkeleton rows={4} />
           </div>
@@ -219,7 +219,7 @@ export default function Progress() {
             </div>
           </div>
 
-          <div className="grid gap-4 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
             <div className="card card-pad xl:col-span-2">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
@@ -341,7 +341,7 @@ export default function Progress() {
                       </div>
                     </div>
 
-                    <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
+                    <div className="grid grid-cols-1 flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
                       <div className="rounded-lg border border-line bg-elevated px-2.5 py-1.5">
                         <p className="text-[9px] uppercase tracking-wide text-muted">Weight</p>
                         <p className="text-xs font-semibold text-ink">{record.weightKg ? `${record.weightKg} kg` : '—'}</p>

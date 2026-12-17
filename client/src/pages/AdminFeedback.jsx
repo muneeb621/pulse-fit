@@ -219,7 +219,7 @@ export default function AdminFeedback() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Inbox} label="Total tickets" value={total} color="#c8f751" />
         <StatCard icon={Clock} label="Open" value={counts.open || 0} color="#fb923c" />
         <StatCard icon={MessageSquare} label="In progress" value={counts.in_progress || 0} color="#38bdf8" />
@@ -227,7 +227,7 @@ export default function AdminFeedback() {
       </div>
 
       <section className="card card-pad">
-        <div className="grid gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-[1.4fr_1fr_1fr]">
           <form onSubmit={applySearch} className="flex items-end gap-2">
             <Input
               label="Search"

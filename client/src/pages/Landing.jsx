@@ -259,7 +259,7 @@ export default function Landing() {
       <section className="relative overflow-hidden pb-20 pt-32 sm:pt-36">
         <div className="absolute inset-0 bg-hero-glow" aria-hidden="true" />
         <div className="absolute inset-x-0 top-0 h-[560px] grid-bg opacity-40" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
+        <div className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:px-8">
           <div>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
@@ -349,7 +349,7 @@ export default function Landing() {
 
       {/* Stat strip */}
       <section className="border-y border-line bg-surface/40">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-line px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl grid-cols-2 divide-x divide-line px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
             ['6', 'Surfaces unified'],
             ['30', 'Curated guides'],
@@ -377,7 +377,7 @@ export default function Landing() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((feature, index) => (
             <motion.div
               key={feature.title}
@@ -408,7 +408,7 @@ export default function Landing() {
           <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/15 blur-3xl" aria-hidden="true" />
           <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-aqua/10 blur-3xl" aria-hidden="true" />
 
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <div className="relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> PulseFit Coach · AI
@@ -517,7 +517,7 @@ export default function Landing() {
       {/* Showcase */}
       <section className="relative overflow-hidden border-y border-line bg-surface/40 py-20 lg:py-28">
         <div className="absolute inset-0 bg-hero-glow opacity-60" aria-hidden="true" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+        <div className="relative mx-auto grid grid-cols-1 max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">Insight, not noise</p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -547,7 +547,7 @@ export default function Landing() {
             </Button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="card card-pad sm:translate-y-6">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-semibold text-ink">Calories in vs out</p>
@@ -634,7 +634,7 @@ export default function Landing() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">Three steps</p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">From zero to insight in minutes</h2>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
           {STEPS.map((step) => (
             <div key={step.number} className="card card-pad relative overflow-hidden">
               <span className="absolute right-4 top-2 font-display text-5xl font-bold text-line">{step.number}</span>
@@ -659,7 +659,7 @@ export default function Landing() {
             <Button as={Link} to="/register" variant="secondary" iconRight={ChevronRight}>Join PulseFit</Button>
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
             {TESTIMONIALS.map((person) => (
               <figure key={person.name} className="card card-pad flex h-full flex-col">
                 <div className="flex items-center gap-0.5 text-brand">
@@ -714,7 +714,7 @@ export default function Landing() {
           <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl" aria-hidden="true" />
           <div className="absolute -bottom-28 -left-20 h-64 w-64 rounded-full bg-aqua/10 blur-3xl" aria-hidden="true" />
 
-          <div className="relative grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+          <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-center">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">The team behind PulseFit</p>
               <h2 className="mt-3 max-w-xl font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -836,7 +836,7 @@ export default function Landing() {
       </section>
 
       <footer className="border-t border-line bg-surface/40">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
+        <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8">
           <div>
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">

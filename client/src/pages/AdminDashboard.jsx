@@ -137,14 +137,14 @@ export default function AdminDashboard() {
         />
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <MetricCard icon={Users} label="Members" value={stats.totals.users} color="#c8f751" hint={`+${stats.newMembers7d} in the last 7 days`} />
             <MetricCard icon={Dumbbell} label="Workouts logged" value={stats.totals.workouts} color="#3de1b0" />
             <MetricCard icon={Salad} label="Meals logged" value={stats.totals.meals} color="#38bdf8" />
             <MetricCard icon={MessagesSquare} label="Community posts" value={stats.totals.posts} color="#a78bfa" />
           </div>
 
-          <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.2fr_1fr]">
             <section className="card overflow-hidden">
               <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
                 <div>
@@ -240,7 +240,7 @@ export default function AdminDashboard() {
 
           <section>
             <h2 className="section-title mb-3 text-base">Administration modules</h2>
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               {modules.map((module) => (
                 <Link key={module.to} to={module.to} className="card card-pad group transition hover:border-brand/30">
                   <span

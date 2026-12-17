@@ -142,7 +142,7 @@ export default function AddFoodModal({ open, entry, mealType, date, presets = []
           </div>
         )}
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select label="Meal" value={form.mealType} onChange={setField('mealType')} options={MEAL_OPTIONS} />
           <Input
             label="Food name"
@@ -154,13 +154,13 @@ export default function AddFoodModal({ open, entry, mealType, date, presets = []
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input label="Quantity" type="number" min="0.1" step="0.1" value={form.quantity} onChange={setField('quantity')} />
           <Input label="Serving size" placeholder="100 g" value={form.servingSize} onChange={setField('servingSize')} />
           <Input label="Calories (kcal)" type="number" min="0" step="1" placeholder="165" value={form.calories} onChange={setField('calories')} />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input label="Protein (g)" type="number" min="0" step="0.1" placeholder="31" value={form.protein} onChange={setField('protein')} />
           <Input label="Carbs (g)" type="number" min="0" step="0.1" placeholder="0" value={form.carbs} onChange={setField('carbs')} />
           <Input label="Fat (g)" type="number" min="0" step="0.1" placeholder="3.6" value={form.fat} onChange={setField('fat')} />

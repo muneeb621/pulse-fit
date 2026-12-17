@@ -104,7 +104,7 @@ export default function PublicProfile() {
             <Skeleton className="h-4 w-full max-w-md" />
           </div>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <CardSkeleton rows={3} />
           <CardSkeleton rows={3} />
         </div>
@@ -216,7 +216,7 @@ export default function PublicProfile() {
         </div>
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="card card-pad lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
@@ -309,7 +309,7 @@ export default function PublicProfile() {
         {posts.length === 0 ? (
           <EmptyState compact icon={MessageCircle} title="No posts yet" description="When they share an update, it will show up here." className="mt-4 border-0" />
         ) : (
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
             {posts.map((post) => (
               <Link key={post.id} to={`/community/${post.id}`} className="group rounded-xl border border-line bg-elevated p-4 transition hover:border-brand/30">
                 <p className="line-clamp-2 font-display text-sm font-semibold text-ink transition group-hover:text-brand">{post.title}</p>

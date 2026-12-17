@@ -136,7 +136,7 @@ export default function ProgressEditor({ open, record, onClose, onSaved }) {
       }
     >
       <form id="progress-form" onSubmit={onSubmit} className="space-y-6" noValidate>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input label="Date" type="date" value={form.date} max={todayKey()} onChange={setField('date')} error={errors.date} />
           <Select label="How do you feel?" value={form.mood} onChange={setField('mood')} options={MOOD_OPTIONS} />
         </div>
@@ -145,7 +145,7 @@ export default function ProgressEditor({ open, record, onClose, onSaved }) {
           <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
             <Scale className="h-3.5 w-3.5 text-brand" /> Body metrics
           </p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Input label="Weight (kg)" type="number" min="20" max="400" step="0.1" placeholder="78.4" value={form.weightKg} onChange={setField('weightKg')} error={errors.weightKg} />
             <Input label="Body fat (%)" type="number" min="0" max="70" step="0.1" placeholder="18.5" value={form.bodyFatPct} onChange={setField('bodyFatPct')} error={errors.bodyFatPct} />
             <Input label="Resting HR (bpm)" type="number" min="25" max="220" placeholder="58" value={form.restingHeartRate} onChange={setField('restingHeartRate')} error={errors.restingHeartRate} />
@@ -154,7 +154,7 @@ export default function ProgressEditor({ open, record, onClose, onSaved }) {
 
         <div>
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted">Measurements (cm)</p>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 grid-cols-2 gap-3 sm:grid-cols-3">
             {MEASUREMENT_FIELDS.map((field) => (
               <Input
                 key={field.key}

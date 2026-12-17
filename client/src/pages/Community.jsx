@@ -191,7 +191,7 @@ export default function Community() {
         actions={<Button icon={MessageSquarePlus} onClick={() => setComposerOpen(true)}>New post</Button>}
       />
 
-      <div className="grid gap-5 xl:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1fr_320px]">
         <div className="space-y-4">
           <div className="card card-pad">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

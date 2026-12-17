@@ -152,12 +152,12 @@ export default function WorkoutEditor({ open, workout, onClose, onSaved }) {
           required
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select label="Category" value={form.category} onChange={setField('category')} options={CATEGORY_OPTIONS} />
           <Input label="Date" type="date" value={form.performedAt} onChange={setField('performedAt')} max={todayKey()} />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input label="Duration (min)" type="number" min="0" max="1440" placeholder="60" value={form.durationMin} onChange={setField('durationMin')} />
           <Input label="Calories burned" type="number" min="0" max="10000" placeholder="420" value={form.caloriesBurned} onChange={setField('caloriesBurned')} />
         </div>
@@ -195,7 +195,7 @@ export default function WorkoutEditor({ open, workout, onClose, onSaved }) {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
+                <div className="grid grid-cols-1 grid-cols-2 gap-3 sm:grid-cols-6">
                   <Input
                     wrapperClassName="col-span-2 sm:col-span-3"
                     label="Name"

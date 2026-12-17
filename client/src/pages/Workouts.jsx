@@ -175,7 +175,7 @@ export default function Workouts() {
       </div>
 
       <div className="card card-pad">
-        <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_auto] lg:items-end">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr_auto] lg:items-end">
           <Input
             icon={Search}
             placeholder="Search workouts, exercises or tags…"
@@ -222,7 +222,7 @@ export default function Workouts() {
       </div>
 
       {loading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 6 }).map((_, index) => (
             <CardSkeleton key={index} rows={3} />
           ))}
@@ -246,7 +246,7 @@ export default function Workouts() {
         />
       ) : (
         <>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {items.map((workout) => {
               const metaInfo = CATEGORY_META[workout.category] || CATEGORY_META.other;
               const Icon = CATEGORY_ICONS[workout.category] || Dumbbell;

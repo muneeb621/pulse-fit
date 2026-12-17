@@ -163,7 +163,7 @@ export default function Reports() {
               </button>
             ))}
           </div>
-          <div className="grid flex-1 gap-3 sm:grid-cols-[1fr_1fr_auto] lg:max-w-xl">
+          <div className="grid grid-cols-1 flex-1 gap-3 sm:grid-cols-[1fr_1fr_auto] lg:max-w-xl">
             <Input label="From" type="date" value={from} max={to} onChange={(event) => { setFrom(event.target.value); setRange(null); }} />
             <Input label="To" type="date" value={to} min={from} max={todayKey()} onChange={(event) => { setTo(event.target.value); setRange(null); }} />
             <div className="flex items-end">
@@ -259,7 +259,7 @@ export default function Reports() {
                 <p className="mt-0.5 text-xs text-muted">CSV for spreadsheets, PDF for coaches and keepsakes.</p>
               </div>
             </div>
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {EXPORTS.map((item) => (
                 <div key={item.type} className="card card-pad flex flex-col">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl" style={{ backgroundColor: `${item.color}18`, color: item.color }}>

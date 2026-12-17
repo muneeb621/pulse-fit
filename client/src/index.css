@@ -30,10 +30,12 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     @apply min-h-screen bg-canvas font-sans text-ink antialiased;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
 

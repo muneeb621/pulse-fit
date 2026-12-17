@@ -10,7 +10,7 @@ const HIGHLIGHTS = [
 
 export default function AuthLayout() {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+    <div className="grid grid-cols-1 min-h-screen lg:grid-cols-[1.05fr_1fr]">
       <aside className="relative hidden overflow-hidden border-r border-line bg-[#070a08] p-10 lg:flex lg:flex-col lg:justify-between">
         <div className="absolute inset-0 bg-hero-glow" aria-hidden="true" />
         <div className="absolute inset-0 grid-bg opacity-60" aria-hidden="true" />

@@ -174,7 +174,7 @@ export default function Nutrition() {
       </div>
 
       {loading ? (
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <div className="lg:col-span-2"><CardSkeleton rows={4} /></div>
           <CardSkeleton rows={3} />
         </div>
@@ -185,7 +185,7 @@ export default function Nutrition() {
         </div>
       ) : (
         <>
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div className="card card-pad lg:col-span-2">
               <div className="flex flex-col items-center gap-6 sm:flex-row">
                 <ProgressRing value={percent(totals.calories, targets.calories)} size={160} stroke={11} color="#c8f751" label="calories">
@@ -256,7 +256,7 @@ export default function Nutrition() {
               onAction={() => setEditor({ open: true, entry: null, mealType: 'breakfast' })}
             />
           ) : (
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {data.meals.map((meal) => {
                 const meta = MEAL_META[meal.type] || MEAL_META.snack;
                 const Icon = MEAL_ICONS[meal.type] || Utensils;

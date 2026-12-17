@@ -160,7 +160,7 @@ export default function Analytics() {
                 <Metric icon={Flame} label="Calories burned" value={formatNumber(workouts.totals.calories)} sub="Across all sessions" accent="#fb923c" />
               </div>
 
-              <div className="grid gap-4 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                 <div className="card card-pad xl:col-span-2">
                   <div className="flex items-center justify-between">
                     <div>
@@ -196,7 +196,7 @@ export default function Analytics() {
                 </div>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="card card-pad">
                   <div className="flex items-center justify-between">
                     <div>
@@ -273,7 +273,7 @@ export default function Analytics() {
                 <Metric icon={Activity} label="Fat avg." value={`${formatNumber(nutrition.averages.fat)}g`} sub="Per logged day" accent="#a78bfa" />
               </div>
 
-              <div className="grid gap-4 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
                 <div className="card card-pad xl:col-span-2">
                   <div className="flex items-center justify-between">
                     <div>
@@ -313,7 +313,7 @@ export default function Analytics() {
                 </div>
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <div className="card card-pad">
                   <h2 className="section-title text-base">Calories by meal</h2>
                   <p className="mt-0.5 text-xs text-muted">Where your energy comes from</p>
@@ -373,7 +373,7 @@ export default function Analytics() {
                 <Metric icon={HeartPulse} label="Body fat" value={progress.summary.latestBodyFat ? `${progress.summary.latestBodyFat}%` : '—'} sub="Latest estimate" accent="#a78bfa" />
               </div>
 
-              <div className="grid gap-4 xl:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 <div className="card card-pad">
                   <div className="flex items-center justify-between">
                     <div>
@@ -433,7 +433,7 @@ export default function Analytics() {
                     No performance metrics logged. Add them to your check-ins to track strength and endurance.
                   </p>
                 ) : (
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {progress.performance.map((metric) => {
                       const first = metric.history[0]?.value;
                       const delta = first !== undefined && metric.value !== undefined ? Math.round((metric.value - first) * 10) / 10 : 0;

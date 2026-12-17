@@ -133,7 +133,7 @@ export default function Reminders() {
       </div>
 
       {loading ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {Array.from({ length: 4 }).map((_, index) => <CardSkeleton key={index} rows={2} />)}
         </div>
       ) : error ? (
@@ -150,7 +150,7 @@ export default function Reminders() {
           onAction={() => setEditor({ open: true, reminder: null })}
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {items.map((reminder) => {
             const meta = REMINDER_TYPE_META[reminder.type] || REMINDER_TYPE_META.custom;
             const Icon = REMINDER_ICONS[reminder.type] || BellRing;

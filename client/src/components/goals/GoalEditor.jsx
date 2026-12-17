@@ -133,12 +133,12 @@ export default function GoalEditor({ open, goal, onClose, onSaved }) {
           required
         />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Select label="Type" value={form.type} onChange={setField('type')} options={TYPE_OPTIONS} />
           <Input label="Unit" placeholder="kg, km, days…" value={form.unit} onChange={setField('unit')} hint="Shown next to every value." />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Input label="Start value" type="number" step="0.1" value={form.startValue} onChange={setField('startValue')} />
           <Input label="Current value" type="number" step="0.1" value={form.currentValue} onChange={setField('currentValue')} />
           <Input

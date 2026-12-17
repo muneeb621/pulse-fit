@@ -154,7 +154,7 @@ export default function Goals() {
       <Tabs items={FILTERS} value={filter} onChange={setFilter} />
 
       {loading ? (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {Array.from({ length: 3 }).map((_, index) => <CardSkeleton key={index} rows={3} />)}
         </div>
       ) : error ? (
@@ -175,7 +175,7 @@ export default function Goals() {
           onAction={filter === 'active' ? () => setEditor({ open: true, goal: null }) : undefined}
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {items.map((goal) => {
             const meta = GOAL_TYPE_META[goal.type] || GOAL_TYPE_META.custom;
             const Icon = GOAL_ICONS[goal.type] || GoalIcon;

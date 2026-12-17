@@ -141,7 +141,7 @@ export default function Support() {
         PulseFit support is operated in-house by Team Rylen.
       </p>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
             icon: MessageCircle,
@@ -207,7 +207,7 @@ export default function Support() {
         })}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.15fr_1fr]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[1.15fr_1fr]">
         <section className="card card-pad">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand/10 text-brand"><LifeBuoy className="h-5 w-5" /></span>
@@ -218,7 +218,7 @@ export default function Support() {
           </div>
 
           <form onSubmit={onSubmit} className="mt-5 space-y-4" noValidate>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Input label="Your name" value={form.name} onChange={setField('name')} error={errors.name} required />
               <Input label="Email" type="email" value={form.email} onChange={setField('email')} error={errors.email} required />
             </div>

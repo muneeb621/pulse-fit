@@ -176,7 +176,7 @@ function SnapshotBar({ label, value, target, unit, color, remainingText }) {
 function CoachSkeleton() {
   return (
     <div className="space-y-5" aria-hidden="true">
-      <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="card flex h-[60vh] min-h-[440px] flex-col p-5">
           <div className="skeleton h-11 w-52" />
           <div className="mt-6 flex-1 space-y-4">
@@ -374,7 +374,7 @@ export default function AICoach() {
           <Button onClick={loadStatus} icon={RefreshCw}>Try again</Button>
         </div>
       ) : (
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_360px]">
           {/* Chat column */}
           <section className="card flex min-h-[560px] flex-col overflow-hidden" aria-label="Chat with PulseFit Coach">
             <header className="flex items-center gap-3 border-b border-line bg-elevated/60 px-4 py-3.5 sm:px-5">

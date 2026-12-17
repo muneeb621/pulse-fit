@@ -271,7 +271,7 @@ export default function Settings() {
         description="Profile, preferences, privacy and the controls to take your data with you."
       />
 
-      <div className="grid gap-5 lg:grid-cols-[210px_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[210px_1fr]">
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="card p-2">
             <nav className="flex gap-1 overflow-x-auto no-scrollbar lg:flex-col" aria-label="Settings sections">
@@ -335,21 +335,21 @@ export default function Settings() {
                 }
               >
                 <form id="profile-form" onSubmit={saveProfile} className="space-y-4" noValidate>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Input label="Full name" value={profile.name} onChange={setProfileField('name')} error={errors.name} required />
                     <Input label="Username" value={profile.username} onChange={setProfileField('username')} error={errors.username} hint="Lowercase letters, numbers, dots and underscores." required />
                   </div>
                   <Input label="Email" type="email" value={profile.email} onChange={setProfileField('email')} error={errors.email} required />
                   <Textarea label="Bio" rows={3} maxLength={300} value={profile.bio} onChange={setProfileField('bio')} hint={`${profile.bio.length}/300 characters`} />
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Input label="Date of birth" type="date" value={profile.dateOfBirth} onChange={setProfileField('dateOfBirth')} error={errors.dateOfBirth} />
                     <Select label="Gender" value={profile.gender} onChange={setProfileField('gender')} options={GENDER_OPTIONS} />
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Input label="Height (cm)" type="number" min="50" max="260" value={profile.heightCm} onChange={setProfileField('heightCm')} error={errors.heightCm} />
                     <Input label="Weight (kg)" type="number" min="20" max="400" step="0.1" value={profile.weightKg} onChange={setProfileField('weightKg')} error={errors.weightKg} />
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Select label="Fitness goal" value={profile.fitnessGoal} onChange={setProfileField('fitnessGoal')} options={FITNESS_GOALS} />
                     <Select label="Activity level" value={profile.activityLevel} onChange={setProfileField('activityLevel')} options={ACTIVITY_LEVELS} />
                   </div>
@@ -373,7 +373,7 @@ export default function Settings() {
                 <form id="preferences-form" onSubmit={savePreferences} className="space-y-6" noValidate>
                   <div>
                     <p className="label">Measurement units</p>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                       {[
                         { value: 'metric', label: 'Metric', hint: 'Kilograms, centimetres, litres' },
                         { value: 'imperial', label: 'Imperial', hint: 'Pounds, inches, fluid ounces' },
@@ -508,7 +508,7 @@ export default function Settings() {
                     error={errors.currentPassword}
                     required
                   />
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <Input
                       label="New password"
                       type="password"
@@ -533,7 +533,7 @@ export default function Settings() {
               </SectionCard>
 
               <SectionCard title="Account details" description="A quick snapshot of your account." icon={Ruler} accent="#38bdf8">
-                <dl className="grid gap-3 sm:grid-cols-2">
+                <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {[
                     ['Username', `@${user.username}`],
                     ['Email', user.email],
