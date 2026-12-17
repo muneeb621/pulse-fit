@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { LogOut, Menu, MessageCircle, Moon, Plus, Search, ShieldCheck, Sun } from 'lucide-react';
-import Logo from '../components/Logo';
 import Avatar from '../components/ui/Avatar';
+import RylenWordmark from '../components/layout/RylenWordmark';
 import Drawer from '../components/ui/Drawer';
 import Button from '../components/ui/Button';
 import GlobalSearch from '../components/layout/GlobalSearch';
@@ -55,7 +55,7 @@ export default function AppLayout() {
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-line bg-surface lg:flex">
         <div className="flex h-16 items-center border-b border-line px-5">
-          <Logo />
+          <RylenWordmark />
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-4 no-scrollbar [&_.nav-item]:py-2">
           <NavList isAdmin={user?.role === 'admin'} />
@@ -79,7 +79,7 @@ export default function AppLayout() {
         {/* Top bar */}
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-line glass px-4 sm:px-6">
           <div className="lg:hidden">
-            <Logo showText={false} size="sm" />
+            <RylenWordmark size="sm" />
           </div>
 
           <button
