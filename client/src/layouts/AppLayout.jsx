@@ -8,6 +8,7 @@ import Drawer from '../components/ui/Drawer';
 import Button from '../components/ui/Button';
 import GlobalSearch from '../components/layout/GlobalSearch';
 import NotificationsMenu from '../components/layout/NotificationsMenu';
+import TeamRylenNote from '../components/layout/TeamRylenNote';
 import UserMenu from '../components/layout/UserMenu';
 import { MOBILE_PRIMARY, NavList } from '../components/layout/NavContent';
 import { useAuth } from '../context/AuthContext';
@@ -56,10 +57,11 @@ export default function AppLayout() {
         <div className="flex h-16 items-center border-b border-line px-5">
           <Logo />
         </div>
-        <div className="flex-1 overflow-y-auto px-3 py-5 no-scrollbar">
+        <div className="flex-1 overflow-y-auto px-3 py-4 no-scrollbar [&_.nav-item]:py-2">
           <NavList isAdmin={user?.role === 'admin'} />
         </div>
-        <div className="border-t border-line p-3">
+        <div className="border-t border-line p-2">
+          <TeamRylenNote className="mb-1.5" />
           <Link
             to={`/u/${user.id}`}
             className="flex items-center gap-3 rounded-xl border border-line bg-elevated p-2.5 transition hover:border-brand/30"
@@ -70,10 +72,6 @@ export default function AppLayout() {
               <p className="truncate text-[11px] text-muted">@{user.username}</p>
             </div>
           </Link>
-          <p className="mt-2 flex items-center justify-between px-1 text-[10px] text-muted/70">
-            <span>PulseFit v1.0</span>
-            <span>Team Rylen</span>
-          </p>
         </div>
       </aside>
 
@@ -169,6 +167,7 @@ export default function AppLayout() {
           </div>
         </div>
         <NavList onNavigate={() => setMoreOpen(false)} isAdmin={user?.role === 'admin'} />
+        <TeamRylenNote variant="full" className="mt-6" onNavigate={() => setMoreOpen(false)} />
         <div className="mt-6 space-y-1 border-t border-line pt-4">
           <a
             href="https://wa.me/923170236726"
