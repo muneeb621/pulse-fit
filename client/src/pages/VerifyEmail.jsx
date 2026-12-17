@@ -176,7 +176,8 @@ export default function VerifyEmail() {
               <Sparkles className="h-3.5 w-3.5" /> Development mode
             </p>
             <p className="mt-1 text-xs leading-relaxed text-muted">
-              SMTP isn’t configured, so no email actually left the server. Use the code below for local testing.
+              Email delivery is off or failed in this local environment, so no email actually left the server.
+              Use the code below for local testing.
             </p>
             <div className="mt-2.5 flex items-center justify-between gap-3">
               <code className="rounded-lg border border-amber-400/25 bg-black/20 px-3 py-1.5 font-mono text-base font-bold tracking-[0.3em] text-amber-200">

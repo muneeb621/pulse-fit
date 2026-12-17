@@ -4,9 +4,10 @@
  * Branded OTP delivery via SMTP (Brevo transactional SMTP, Gmail App Password, etc.).
  *
  * - In production, real SMTP is required; failures surface as a safe 503.
- * - In development/test with no SMTP configured, the code is logged to the
- *   console (dev only) and optionally echoed to the API response so local
- *   flows can be tested without a mailbox. Production never echoes codes.
+ * - In development/test with no SMTP configured — or when local SMTP delivery
+ *   fails — the code is logged to the console (dev only) and optionally echoed
+ *   to the API response so local flows can be tested without a mailbox.
+ *   Production never echoes codes.
  */
 
 const nodemailer = require('nodemailer');
@@ -225,6 +226,20 @@ async function sendOtpEmail({ to, name, code, purpose, ttlMinutes }) {
         code: err.code || undefined,
         message: err.message,
       });
+
+      // Local development must stay testable even with bad/unverified SMTP
+      // credentials: fall back to the console + devCode. Production always
+      // fails safely with a 503 and never exposes the code.
+      if (!config.isProd) {
+        if (!config.isTest) {
+          logger.warn(
+            `[mail:dev] SMTP delivery failed for ${purpose} OTP (${to}) — using local dev code instead. Check SMTP login/key and verified sender.`
+          );
+          logger.info(`[mail:dev] ${purpose} OTP for ${to}: ${code} (not actually sent)`);
+        }
+        return { delivered: false, devCode: config.otp.exposeDevCode ? code : undefined };
+      }
+
       throw new AppError(
         "We couldn't send the verification email right now. Please try again in a moment.",
         503,
