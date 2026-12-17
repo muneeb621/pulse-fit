@@ -63,11 +63,12 @@ cp server/.env.example server/.env
 | `OPENROUTER_MODEL` | two free models | Comma-separated candidates tried in order. |
 | `OPENROUTER_TIMEOUT_MS` | `9000` | Per-model timeout. |
 | `AI_MAX_OUTPUT_TOKENS` | `340` | Caps answer length. |
-| `SMTP_HOST` | `smtp-relay.brevo.com` | SMTP server for OTP delivery (Brevo transactional SMTP; Gmail: `smtp.gmail.com`). |
+| `BREVO_API_KEY` | Brevo HTTPS API key (`xkeysib-…`) — **recommended** for OTP email on Railway Free/Trial/Hobby, where outbound SMTP ports are blocked. Takes priority over SMTP when set. |
+| `SMTP_HOST` | `smtp-relay.brevo.com` | SMTP server for OTP delivery (used only when `BREVO_API_KEY` is empty; Gmail: `smtp.gmail.com`; needs Railway Pro). |
 | `SMTP_PORT` | `587` | SMTP port (587 with STARTTLS for Brevo; 465 for implicit TLS e.g. Gmail). |
 | `SMTP_SECURE` | `false` | Implicit TLS flag (`false` on port 587; `true` on port 465). |
 | `SMTP_USER` | *(empty)* | SMTP login shown by your provider (Brevo SMTP login). |
-| `SMTP_PASS` | *(empty)* | SMTP key/password (Brevo SMTP key or Gmail App Password). **Required for real OTP email.** |
+| `SMTP_PASS` | *(empty)* | SMTP key/password (Brevo SMTP key or Gmail App Password). |
 | `MAIL_FROM_NAME` | `Team Rylen` | Visible sender name on OTP emails. |
 | `MAIL_FROM_EMAIL` | *(empty → SMTP_USER)* | Sender envelope address on OTP emails. |
 | `OTP_TTL_MINUTES` | `10` | One-time code lifetime. |
@@ -78,7 +79,7 @@ The server loads `server/.env` explicitly, so it works no matter which directory
 
 **AI Coach keys are optional.** Without them (or when a provider is down or rate-limited), the coach falls back to OpenRouter and then to a built-in rule engine that answers from the member's live data.
 
-**SMTP is required for real OTP delivery in production.** With SMTP configured, verification and password-reset codes are emailed with Team Rylen branding. Without it, local development logs the code to the server console (and exposes `devCode` in API responses outside production); production never returns codes and surfaces a safe `503` if mail cannot be sent.
+**An email transport is required for real OTP delivery in production.** Set `BREVO_API_KEY` to send over Brevo's HTTPS API (works on every Railway plan, including Hobby/Free where outbound SMTP is blocked), or configure SMTP on Railway Pro / another host. Verification and password-reset codes are emailed with Team Rylen branding. Without either, local development logs the code to the server console (and exposes `devCode` in API responses outside production); production never returns codes and surfaces a safe `503` if mail cannot be sent.
 
 > **Production guard:** the server refuses to start with `NODE_ENV=production` unless `JWT_SECRET` is set.
 

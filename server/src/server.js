@@ -10,9 +10,9 @@ let server;
 async function start() {
   await connectDB();
 
-  if (config.isProd && !config.mail.configured) {
+  if (config.isProd && !config.mail.deliverable) {
     logger.warn(
-      'SMTP is not configured — verification and password-reset OTP emails cannot be delivered. Set SMTP_HOST, SMTP_USER and SMTP_PASS.'
+      'No email transport is configured - verification and password-reset OTP emails cannot be delivered. Set BREVO_API_KEY (HTTPS email API) or SMTP_HOST, SMTP_USER and SMTP_PASS.'
     );
   }
 

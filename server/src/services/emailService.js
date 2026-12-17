@@ -198,42 +198,98 @@ function renderOtpEmail({ name, code, purpose, ttlMinutes = 10 }) {
 }
 
 /**
+ * Send via Brevo's transactional email HTTPS API. Preferred in production on
+ * hosts that block outbound SMTP ports (Railway Free/Trial/Hobby plans).
+ */
+async function sendViaBrevoApi({ to, name, content, purpose }) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'api-key': config.mail.brevoApiKey,
+        'content-type': 'application/json',
+        accept: 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: config.mail.fromName, email: config.mail.fromEmail },
+        to: [{ email: to, name: name || undefined }],
+        subject: content.subject,
+        htmlContent: content.html,
+        textContent: content.text,
+        headers: {
+          'X-PulseFit-Purpose': purpose,
+          'X-Auto-Response-Suppress': 'OOF',
+        },
+        replyTo: { name: config.mail.fromName, email: config.mail.fromEmail },
+      }),
+      signal: controller.signal,
+    });
+
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const err = new Error(data.message || `Brevo API responded with HTTP ${response.status}`);
+      err.code = `BREVO_HTTP_${response.status}`;
+      throw err;
+    }
+    return { messageId: data.messageId || `brevo-${Date.now()}` };
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      const timeoutErr = new Error('Brevo API request timed out');
+      timeoutErr.code = 'ETIMEDOUT';
+      throw timeoutErr;
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * Send an OTP email.
  * @returns {Promise<{ delivered: boolean, messageId?: string, devCode?: string }>}
  */
 async function sendOtpEmail({ to, name, code, purpose, ttlMinutes }) {
   const content = renderOtpEmail({ name, code, purpose, ttlMinutes });
   const fromHeader = `"${config.mail.fromName.replace(/"/g, '')}" <${config.mail.fromEmail}>`;
+  const useBrevoApi = config.mail.brevoApiConfigured;
 
-  // Real delivery: only when SMTP credentials are configured.
-  if (config.mail.configured) {
+  // Real delivery: Brevo HTTPS API when configured, otherwise SMTP.
+  if (useBrevoApi || config.mail.configured) {
     try {
-      const info = await getTransporter().sendMail({
-        from: fromHeader,
-        to,
-        subject: content.subject,
-        html: content.html,
-        text: content.text,
-        headers: {
-          'X-PulseFit-Purpose': purpose,
-          'X-Auto-Response-Suppress': 'OOF',
-        },
-      });
+      let info;
+      if (useBrevoApi) {
+        info = await sendViaBrevoApi({ to, name, content, purpose });
+      } else {
+        info = await getTransporter().sendMail({
+          from: fromHeader,
+          to,
+          subject: content.subject,
+          html: content.html,
+          text: content.text,
+          headers: {
+            'X-PulseFit-Purpose': purpose,
+            'X-Auto-Response-Suppress': 'OOF',
+          },
+        });
+      }
       return { delivered: true, messageId: info.messageId };
     } catch (err) {
       logger.error('OTP email delivery failed', {
+        transport: useBrevoApi ? 'brevo-api' : 'smtp',
         purpose,
         code: err.code || undefined,
         message: err.message,
       });
 
-      // Local development must stay testable even with bad/unverified SMTP
+      // Local development must stay testable even with bad/unverified email
       // credentials: fall back to the console + devCode. Production always
       // fails safely with a 503 and never exposes the code.
       if (!config.isProd) {
         if (!config.isTest) {
           logger.warn(
-            `[mail:dev] SMTP delivery failed for ${purpose} OTP (${to}) — using local dev code instead. Check SMTP login/key and verified sender.`
+            `[mail:dev] Email delivery failed for ${purpose} OTP (${to}) - using local dev code instead. Check BREVO_API_KEY or SMTP login/key and verified sender.`
           );
           logger.info(`[mail:dev] ${purpose} OTP for ${to}: ${code} (not actually sent)`);
         }
@@ -251,7 +307,7 @@ async function sendOtpEmail({ to, name, code, purpose, ttlMinutes }) {
 
   // Production must never pretend an email was sent.
   if (config.isProd) {
-    logger.error('OTP email requested in production but SMTP is not configured');
+    logger.error('OTP email requested in production but no email transport is configured');
     throw new AppError(
       "We couldn't send the verification email right now. Please try again in a moment.",
       503,
@@ -260,9 +316,9 @@ async function sendOtpEmail({ to, name, code, purpose, ttlMinutes }) {
     );
   }
 
-  // Development without SMTP: log to the server console only.
+  // Development without an email transport: log to the server console only.
   if (!config.isTest) {
-    logger.info(`[mail:dev] ${purpose} OTP for ${to}: ${code} (SMTP not configured — email not actually sent)`);
+    logger.info(`[mail:dev] ${purpose} OTP for ${to}: ${code} (no email transport configured - not actually sent)`);
   }
   return {
     delivered: false,

@@ -69,7 +69,11 @@ const smtpHost = (process.env.SMTP_HOST || '').trim();
 const smtpUser = (process.env.SMTP_USER || '').trim();
 const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
 const smtpPort = Number(process.env.SMTP_PORT) || 587;
+const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
 const mailFromEmail = (process.env.MAIL_FROM_EMAIL || smtpUser || 'no-reply@pulsefit.app').trim();
+const smtpConfigured = !isTest && Boolean(smtpHost && smtpUser && smtpPass);
+// Brevo's HTTPS API works on hosts that block outbound SMTP (e.g. Railway Hobby).
+const brevoApiConfigured = !isTest && Boolean(brevoApiKey);
 
 config.mail = {
   host: smtpHost || 'smtp-relay.brevo.com',
@@ -77,10 +81,13 @@ config.mail = {
   secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465,
   user: smtpUser,
   pass: smtpPass,
+  brevoApiKey,
   fromName: (process.env.MAIL_FROM_NAME || 'Team Rylen').trim(),
   fromEmail: mailFromEmail,
-  // Never touch real SMTP during automated tests.
-  configured: !isTest && Boolean(smtpHost && smtpUser && smtpPass),
+  // Never touch real SMTP or the mail API during automated tests.
+  configured: smtpConfigured,
+  brevoApiConfigured,
+  deliverable: smtpConfigured || brevoApiConfigured,
 };
 
 config.otp = {

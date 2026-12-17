@@ -105,7 +105,7 @@ The defaults work in development with a local MongoDB at `mongodb://127.0.0.1:27
 
 To enable the AI Coach providers, add `GROK_API_KEY` (primary) and/or `OPENROUTER_API_KEY` (fallback) to `server/.env`. Keys are optional — without them, the coach answers with the built-in rule engine, which uses the member's live data. `server/.env.example` documents every variable, and `client/.env.example` covers `VITE_API_URL` for split deployments.
 
-For real OTP email delivery, set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASS` in `server/.env` (`server/.env.example` defaults to Brevo transactional SMTP; Gmail SMTP with an App Password also works). Locally without SMTP, codes are printed to the server console and returned as `devCode` outside production; production never exposes codes to the client.
+For real OTP email delivery, set `BREVO_API_KEY` (Brevo HTTPS API — recommended, and required on Railway Free/Trial/Hobby where outbound SMTP is blocked) or set `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER` and `SMTP_PASS` in `server/.env` (`server/.env.example` documents both; Gmail SMTP with an App Password also works on hosts that allow SMTP). Locally without an email transport, codes are printed to the server console and returned as `devCode` outside production; production never exposes codes to the client.
 
 ### 3. Seed demo data (recommended)
 
@@ -268,7 +268,7 @@ Express serves the built SPA from `client/dist` in single-service mode, with SPA
 - Set a strong, unique `JWT_SECRET`.
 - Set `NODE_ENV=production`.
 - Set `MONGODB_URI` to your Atlas cluster and restrict network access.
-- Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_NAME` and `MAIL_FROM_EMAIL` so verification and password-reset codes are delivered. In production, OTP mail failures return a safe `503`; the API refuses to fake delivery.
+- Configure email delivery for verification and password-reset codes: set `BREVO_API_KEY` (Brevo HTTPS API, works on Railway Hobby/Free where SMTP is blocked) or `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` (on a host that allows outbound SMTP), plus `MAIL_FROM_NAME` and `MAIL_FROM_EMAIL`. In production, OTP mail failures return a safe `503`; the API refuses to fake delivery.
 - Set `CLIENT_URL` and, if needed, `CORS_ORIGINS`.
 - Serve over HTTPS so the `secure` auth cookie is sent.
 - Add `GROK_API_KEY` / `OPENROUTER_API_KEY` for the AI Coach (optional — the rule engine is the final fallback).

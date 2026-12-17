@@ -10,8 +10,9 @@ PulseFit is ready to run live on a three-service stack:
 
 The repository already contains the deploy configs and the code supports both recommended and
 direct connection modes. Atlas can be provisioned and seeded first; the Railway API and Vercel
-web project then deploy from the GitHub `main` branch using this checklist. Configure SMTP
-(Brevo transactional SMTP or another provider) in Railway before announcing the live URL.
+web project then deploy from the GitHub `main` branch using this checklist. Configure email
+delivery (`BREVO_API_KEY` for Brevo's HTTPS API — required on Railway Hobby/Free where outbound
+SMTP is blocked — or SMTP on Railway Pro/another host) before announcing the live URL.
 
 ---
 
@@ -95,7 +96,8 @@ Create a project from the GitHub repository:
 | `SMTP_PORT` | `587` (`465` for Gmail implicit TLS) |
 | `SMTP_SECURE` | `false` (`true` when using port `465`) |
 | `SMTP_USER` | SMTP login from your provider (Brevo SMTP login) |
-| `SMTP_PASS` | SMTP key/password (Brevo SMTP key or Gmail App Password) (**required for OTP email**) |
+| `SMTP_PASS` | SMTP key/password (Brevo SMTP key or Gmail App Password) |
+| `BREVO_API_KEY` | Brevo HTTPS API key (`xkeysib-…`) — **recommended on Railway Free/Trial/Hobby**, where outbound SMTP ports are blocked. Takes priority over SMTP when set. |
 | `MAIL_FROM_NAME` | `Team Rylen` |
 | `MAIL_FROM_EMAIL` | sender address (defaults to `SMTP_USER`; never shown in email body) |
 | `OTP_TTL_MINUTES` | `10` |
@@ -106,8 +108,10 @@ AI keys are optional: without them the AI Coach automatically falls back to the 
 engine, so the app still works if a key is missing or a provider is rate-limited.
 
 OTP email is **not optional** for real sign-ups and password resets. Production never returns
-codes in API responses: if SMTP is missing or delivery fails, the API returns a safe `503` and
-logs the failure. Configure SMTP before announcing the live URL.
+codes in API responses: if no email transport is configured or delivery fails, the API returns
+a safe `503` and logs the failure. On Railway Hobby/Free/Trial, outbound SMTP is blocked, so set
+`BREVO_API_KEY` (Brevo HTTPS API) — SMTP alone only works on Railway Pro or another host.
+Configure email delivery before announcing the live URL.
 
 ### Alternative mode — direct cross-site API (no rewrite)
 

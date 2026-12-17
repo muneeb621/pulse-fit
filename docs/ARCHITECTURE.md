@@ -149,6 +149,6 @@ client/src/
 ## 8. Deployment (documented, not required to run)
 
 1. `npm run build` → `client/dist`.
-2. Set env: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `PORT`, plus SMTP/OTP variables (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM_NAME`, `MAIL_FROM_EMAIL`, `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_COOLDOWN_SEC`).
+2. Set env: `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `PORT`, plus email/OTP variables (`BREVO_API_KEY` for Brevo HTTPS API, or `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`; `MAIL_FROM_NAME`, `MAIL_FROM_EMAIL`, `OTP_TTL_MINUTES`, `OTP_MAX_ATTEMPTS`, `OTP_RESEND_COOLDOWN_SEC`).
 3. Express serves static client + API. Put behind HTTPS (Render/Railway/VM + Nginx).
 4. Enable Atlas automated backups + alerts; ship winston logs to a log drain.
